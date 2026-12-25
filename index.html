@@ -92,6 +92,13 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
 .empty{text-align:center;color:var(--mut);padding:44px 10px;font-size:16px;line-height:1.5}
 @media (max-width:350px){.ttl{font-size:23px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
+/* beherantz tiratu eguneratzeko */
+html{overscroll-behavior-y:none}
+#ptr{position:fixed;left:50%;top:calc(var(--sat) - 48px);width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--ac);color:var(--ao);display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#ptr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ptr.back{transition:transform .2s,opacity .2s}
+#ptr.go svg{animation:ptr .7s linear infinite}
+@keyframes ptr{to{transform:rotate(1turn)}}
 /* irabaziak */
 .mt{padding:10px 0 20px}
 .mt b{display:block;font-weight:800;font-size:62px;line-height:1.1;letter-spacing:-.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
@@ -175,6 +182,7 @@ input:disabled,select:disabled{opacity:.7}
 <label class="f">Oharrak<textarea id="f-notes" placeholder="Soinu-probaren ordua, ekipamendua, hotela…"></textarea></label>
 <div class="acts"><button class="btn" id="fc">Utzi</button><button class="btn" id="fd" hidden style="color:var(--bad)">Ezabatu</button><button class="btn pri" id="fs">Gorde</button></div>
 </div></div>
+<div id="ptr" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 3v4.500h-4.500"/></svg></div>
 <div id="toast" hidden></div>
 <div class="ov" id="gov" hidden><div class="sheet"><h2>Nire taldeak</h2><div id="gl"></div><div class="acts" style="margin-top:10px"><button class="btn" id="ga">+ Taldea gehitu</button><button class="btn pri" id="gc">Eginda</button></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -380,6 +388,18 @@ $("nG").onclick=()=>{filter="up";render();scrollTo(0,0)};
 $("tMoney").onclick=()=>{filter="money";render();scrollTo(0,0)};
 document.querySelectorAll(".ov").forEach(o=>new MutationObserver(()=>{document.body.style.overflow=document.querySelector(".ov:not([hidden])")?"hidden":""}).observe(o,{attributes:true,attributeFilter:["hidden"]}));
 $("yrS").onchange=e=>{yrF=e.target.value;render()};
+// ---- beherantz tiratu: aplikazioa eta datuak berriro kargatu ----
+{const P=$("ptr"),MIN=80;let y0=null,x0=0,pull=0,busy=false;
+ const put=(d,t)=>{P.style.transform=`translateY(${d}px)`;P.style.opacity=Math.min(1,d/50);P.firstElementChild.style.transform=t?`rotate(${t}deg)`:""};
+ const back=()=>{P.classList.add("back");put(0);y0=null;pull=0};
+ addEventListener("touchstart",e=>{y0=null;if(busy||e.touches.length>1||scrollY>0||document.querySelector(".ov:not([hidden])")||!$("gate").hidden)return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;P.classList.remove("back")},{passive:true});
+ addEventListener("touchmove",e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;
+  if(e.touches.length>1||scrollY>0||(!pull&&Math.abs(e.touches[0].clientX-x0)>Math.abs(d))){back();return}
+  pull=Math.max(0,d);put(Math.min(100,pull*.75),pull*2.4)},{passive:true});
+ addEventListener("touchend",()=>{if(y0===null)return;if(pull<MIN){back();return}
+  busy=true;y0=null;P.classList.add("back","go");put(70);P.setAttribute("aria-label","Eguneratzen");
+  const go=()=>PEND?setTimeout(go,200):location.reload();setTimeout(go,450)});
+ addEventListener("touchcancel",()=>{if(!busy)back()})}
 // ---- backup ----
 $("bkb").onclick=()=>{$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
 $("bkc").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({gigs,groups}));$("bkm").textContent="Kopiatuta."}catch(e){$("bkt").select();$("bkm").textContent="Hautatu testua eta kopiatu eskuz."}};
