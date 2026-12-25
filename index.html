@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--bg:#16110d;--pp:#f7ecd9;--ink:#1d140c;--fg:#f8f1e6;--sf:#2a211a;--sh:#211913;--mut:#b9aa9c;--bd:#3a3029;--bd2:#574a3f;--ac:#ffb627;--ao:#201300;--ok:#3ddc97;--warn:#ffb627;--bad:#ff8a80;--grad:linear-gradient(110deg,#ffd166,#ffb627 55%,#ff9a48);
---sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--nav:calc(62px + max(8px,var(--sab)));color-scheme:dark}
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--hd:calc(60px + var(--sat));--nav:calc(62px + max(8px,var(--sab)));color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
@@ -25,9 +25,11 @@ button,[role=button],label{-webkit-tap-highlight-color:transparent;touch-action:
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em}
 a{color:var(--ac)}
-main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);position:relative}
+html{scroll-padding-top:var(--hd)}
+main{max-width:640px;margin:0 auto;padding:calc(var(--hd) + 4px) 20px calc(var(--nav) + 24px);position:relative}
 /* goiburua */
-.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--sat)) 0 10px}
+.top{position:fixed;z-index:7;top:0;left:0;right:0;height:var(--hd);max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:var(--sat) 20px 0;background:var(--bg)}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .ttl{font-size:25px;line-height:1}
 .ysel{position:relative}
 .tr{display:flex;align-items:center;flex:none}
@@ -422,7 +424,7 @@ $("ga").onclick=()=>{groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.lengt
 $("gc").onclick=()=>{const v=$("f-group").value;$("gov").hidden=true;fillG(v&&v!=="__n"?v:"")};
 $("gb").onclick=openG;
 // ---- taldea aukeratzeko menua: behean lekurik ez badago, gora irekitzen da ----
-function gmenu(on){const m=$("chips"),b=$("gsel");m.hidden=!on;b.setAttribute("aria-expanded",on);if(on){m.classList.remove("up");const r=m.getBoundingClientRect();if(r.bottom>document.querySelector(".nv").getBoundingClientRect().top&&b.getBoundingClientRect().top>r.height)m.classList.add("up")}}
+function gmenu(on){const m=$("chips"),b=$("gsel");m.hidden=!on;b.setAttribute("aria-expanded",on);if(on){m.classList.remove("up");const r=m.getBoundingClientRect();if(r.bottom>document.querySelector(".nv").getBoundingClientRect().top&&b.getBoundingClientRect().top-document.querySelector(".top").offsetHeight>r.height)m.classList.add("up")}}
 $("gsel").onclick=()=>gmenu($("chips").hidden);
 document.addEventListener("click",e=>{if(!$("chips").hidden&&!e.target.closest("#chips,#gsel")){gmenu(false);e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chips").hidden){gmenu(false);$("gsel").focus()}});
