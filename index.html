@@ -28,8 +28,12 @@ a{color:var(--ac)}
 main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);position:relative}
 /* goiburua */
 .top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--sat)) 0 10px}
-.ttl{font-size:28px;line-height:1}
+.ttl{font-size:25px;line-height:1}
 .ysel{position:relative}
+.tr{display:flex;align-items:center;flex:none}
+#eye{width:44px;height:44px;border:0;background:none;padding:0;color:var(--mut);display:grid;place-items:center}
+#eye .lk{width:25px;height:25px}
+#eye[aria-pressed=true]{color:var(--ac)}#eye[aria-pressed=true] .sl{display:none}
 .ysel select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f8f1e6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500'/%3E%3C/svg%3E") right 2px center/11px no-repeat;padding:10px 21px 10px 10px;font-weight:600;font-size:16px;text-align:right}
 .ysel option{background:var(--sf)}
 /* laburpena, iragazkiak */
@@ -99,7 +103,7 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .big .t-w,.big .t-b,.big .t-ok{color:inherit;font-weight:800}
 .t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
 .empty{text-align:center;color:var(--mut);padding:44px 10px;font-size:16px;line-height:1.5}
-@media (max-width:350px){.ttl{font-size:23px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
+@media (max-width:350px){.ttl{font-size:21px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
 /* taldearen kolorearen ñabardura: papera, izena eta argazkiaren ertza */
 .tk:not(.big){background:color-mix(in srgb,var(--c) 17%,var(--pp))}
 .tk.past{background:color-mix(in srgb,var(--c) 15%,#d8cdbb)}
@@ -111,7 +115,7 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 /* zenbatekoak ezkutatuta */
 .lk{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 button.st{border:0;background:none;padding:0;text-align:left}
-button.st b{color:var(--ac)}
+button.st b{letter-spacing:.12em}
 .lkv{text-align:center;padding:70px 10px 40px}.lkv .lk{width:44px;height:44px;color:var(--ac)}
 .lkv h2{font-size:25px;margin:14px 0 6px}.lkv p{margin:0 auto 22px;max-width:32ch;line-height:1.45;color:var(--mut)}
 #feeB{margin-bottom:14px}#feeB .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:5px}#feeB span{font-size:14px;font-weight:500;color:var(--mut)}
@@ -180,7 +184,7 @@ input:disabled,select:disabled{opacity:.7}
 <body>
 <div id="gate"><img src="icon-192.png?v=2" alt=""><h1 class="ttl">Nire kontzertuak</h1><p id="gmsg">Kargatzen…</p><button class="btn pri" id="gin" hidden>Sartu Google-rekin</button><button class="btn" id="gout" hidden>Irten</button></div>
 <main>
-<div class="top"><h1 class="ttl">Nire kontzertuak</h1><label class="ysel"><select id="yrS" aria-label="Urtea"></select></label></div>
+<div class="top"><h1 class="ttl">Nire kontzertuak</h1><div class="tr"><button id="eye"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20 20 4"/></svg></button><label class="ysel"><select id="yrS" aria-label="Urtea"></select></label></div></div>
 <div id="next"></div>
 <div id="nb"></div>
 <div class="stats" id="stats"></div>
@@ -196,7 +200,7 @@ input:disabled,select:disabled{opacity:.7}
 <div class="g2"><label class="f">Data<input type="date" id="f-date"></label><label class="f">Ordua<input type="time" id="f-time"></label></div>
 <label class="f">Herria<input id="f-city"></label>
 <label class="f">Aretoa edo lekua<input id="f-venue" placeholder="Aretoaren izena"></label>
-<div class="g2"><label class="f fin" id="feeL">Katxea (€)<input type="number" inputmode="decimal" id="f-fee" min="0"></label><div class="fin" id="feeB" hidden><span>Katxea (€)</span><button type="button" class="btn" id="feeU"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>Ikusi</button></div>
+<div class="g2"><label class="f fin" id="feeL">Katxea (€)<input type="number" inputmode="decimal" id="f-fee" min="0"></label><div class="fin" id="feeB" hidden><span>Katxea (€)</span><button type="button" class="btn" id="feeU"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ikusi</button></div>
 <label class="f">Egoera<select id="f-status"><option value="conf">Baieztatua</option><option value="pend">Zain</option><option value="canc">Bertan behera</option></select></label></div>
 <label class="chk fin"><input type="checkbox" id="f-paid"> Kobratua</label>
 <div class="g2"><label class="f">Kontaktua<input id="f-contact"></label><label class="f">Telefonoa<input type="tel" id="f-phone"></label></div>
@@ -239,27 +243,13 @@ const gtag=g=>{const x=grp(g);return x?`<span class="gn">${esc(x.name)}</span>`:
 // Taldearen kolorea eta haren gainean irakurtzen den testu-kolorea.
 const tint=g=>{const x=grp(g),c=x&&/^#[0-9a-f]{6}$/i.test(x.color)?x.color:"#8593a8",[r,v,b]=[1,3,5].map(i=>{const n=parseInt(c.slice(i,i+2),16)/255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});
  return `--c:${c};--k:${.2126*r+.7152*v+.0722*b>.2?"#1d140c":"#fff"}`};
-// ---- zenbatekoak Face ID-rekin ----
-// Gailuko sarbide-gako bat (WebAuthn) erabiltzen da. Pantaila babesten du; datuak Firebase-ren arauek babesten dituzte.
-const LK=`<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>`,PKK="faceid_v1";
-let OPEN=sessionStorage.getItem("ireki")==="1",AUTH=false;sessionStorage.removeItem("ireki");
-const rb=n=>crypto.getRandomValues(new Uint8Array(n)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),u64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function unlock(){
- if(OPEN)return true;if(AUTH)return false;
- if(!window.PublicKeyCredential||!navigator.credentials){toast("Gailu honek ez du Face ID-rik edo antzekorik.");return false}
- AUTH=true;const id=LS(PKK,null);
- try{
-  if(id){const c=await navigator.credentials.get({publicKey:{challenge:rb(32),allowCredentials:[{type:"public-key",id:u64(id),transports:["internal"]}],userVerification:"required",timeout:60000}});
-   if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0}
-  else{const c=await navigator.credentials.create({publicKey:{challenge:rb(32),rp:{name:"Nire kontzertuak"},user:{id:rb(16),name:"Nire kontzertuak",displayName:"Nire kontzertuak"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"preferred",userVerification:"required"},timeout:60000}});
-   LSset(PKK,b64(c.rawId))}
-  OPEN=true;$("toast").hidden=true}
- catch(e){toast(id?"Ezin izan da egiaztatu. Saiatu berriro; sarbide-gakoa ezabatu baduzu, sakatu Irten eta sartu berriro.":"Ez da Face ID aktibatu. Saiatu berriro.")}
- AUTH=false;feeVis();render();return OPEN}
-function lock(){if(!OPEN||AUTH)return;OPEN=false;$("bkp").hidden=true;$("bkt").value="";feeVis();render()}
+// ---- zenbatekoak erakutsi edo ezkutatu (begia) ----
+const LK=`<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20 20 4"/></svg>`;
+// Aplikazioa irekitzean ezkutatuta hasten dira; beherantz tiratuta eguneratzean, zeuden bezala geratzen dira.
+let OPEN=sessionStorage.getItem("ireki")==="1";sessionStorage.removeItem("ireki");localStorage.removeItem("faceid_v1");
+function eye(on){OPEN=on;if(!on){$("bkp").hidden=true;$("bkt").value=""}feeVis();render()}
 // Kontzertu berrietan eremua beti ikusten da: ez dago ezer ezkutatzekorik.
 function feeVis(){const g=editId&&gigs.find(x=>x.id===editId),h=!OPEN&&!!(g&&g.fee);$("feeL").hidden=h;$("feeB").hidden=!h}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)lock()});
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,7000)}
 // ---- persistence: local or shared db ----
 let U=null,AS=null;sh.ag={};sh.pushed={};
@@ -323,14 +313,14 @@ function render(){
  document.body.classList.toggle("nofin",!CAN);$("new").hidden=!CAN;document.querySelector(".bk").hidden=!CAN;
  $("mode").textContent=DB?(CAN?"Hodeian gordeta":"Zure kontzertuak · irakurtzeko soilik"):"Gailu honetan bakarrik gordeta";$("gb").hidden=!CAN;
  const inY=g=>yrF==="all"||(g.date||"").slice(0,4)===yrF;
- {const ys=[...new Set([String(now.getFullYear()),...gigs.map(g=>(g.date||"").slice(0,4)).filter(Boolean)])].sort().reverse();if(yrF!=="all"&&!ys.includes(yrF))yrF=String(now.getFullYear());$("yrS").innerHTML=ys.map(y=>`<option value="${y}"${y===yrF?" selected":""}>${y}</option>`).join("")+`<option value="all"${yrF==="all"?" selected":""}>Urte guztiak</option>`}
+ {const ys=[...new Set([String(now.getFullYear()),...gigs.map(g=>(g.date||"").slice(0,4)).filter(Boolean)])].sort().reverse();if(yrF!=="all"&&!ys.includes(yrF))yrF=String(now.getFullYear());$("yrS").innerHTML=ys.map(y=>`<option value="${y}"${y===yrF?" selected":""}>${y}</option>`).join("")+`<option value="all"${yrF==="all"?" selected":""}>Guztiak</option>`;$("yrS").style.width=yrF==="all"?"98px":"76px"}
  const base=gigs.filter(g=>inY(g)&&(gf==="all"||(gf==="mine"?mine.includes(g.group):g.group===gf))),act=base.filter(g=>g.status!=="canc"),up=act.filter(g=>g.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
  const yr=act.reduce((s,g)=>s+(+g.fee||0),0);
  const pen=act.filter(g=>!g.paid&&g.date<=today).reduce((s,g)=>s+(+g.fee||0),0);
  const nxt=filter==="up"&&up[0]?up.filter(g=>g.date===up[0].date).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99")):null;
  $("stats").hidden=filter==="money";
- $("stats").innerHTML=`<div class="st"><b>${up.length}</b><span>Hurrengoak</span></div>`+(CAN?[[yr,yrF==="all"?"Katxea guztira":yrF+"ko katxea",""],[pen,"Kobratzeko",pen?' class="t-w"':""]].map(([n,t,c])=>OPEN?`<div class="st"><b${c}>${eur(n)}</b><span>${t}</span></div>`:`<button class="st" data-lk aria-label="${t}: ikusi Face ID-rekin"><b>${LK}</b><span>${t}</span></button>`).join(""):"");
- $("stats").querySelectorAll("[data-lk]").forEach(b=>b.onclick=unlock);
+ $("stats").innerHTML=`<div class="st"><b>${up.length}</b><span>Hurrengoak</span></div>`+(CAN?[[yr,yrF==="all"?"Katxea guztira":yrF+"ko katxea",""],[pen,"Kobratzeko",pen?' class="t-w"':""]].map(([n,t,c])=>OPEN?`<div class="st"><b${c}>${eur(n)}</b><span>${t}</span></div>`:`<button class="st" data-lk aria-label="${t}: erakutsi"><b>•••</b><span>${t}</span></button>`).join(""):"");
+ $("stats").querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>eye(true));$("eye").hidden=!CAN;$("eye").setAttribute("aria-pressed",OPEN);$("eye").setAttribute("aria-label",OPEN?"Ezkutatu zenbatekoak":"Erakutsi zenbatekoak");
  photos();$("next").innerHTML=nxt?(nxt.length>1?dayView(nxt):nextView(nxt[0])):"";fitNext();
  const nw=gigs.filter(isNew);let nb="";
  if(nw.length)nb+=`<div class="nb"><span>${nw.length===1?"Kontzertu berri 1":nw.length+" kontzertu berri"} zure taldeetan</span><button class="btn sm" id="nbs">Ikusita</button></div>`;
@@ -346,7 +336,7 @@ function render(){
  $("gsel").innerHTML=(cur?`<i class="dot" style="--c:${esc(cur.color)}"></i>`:"")+`<span>${cur?esc(cur.name):gf==="mine"?"Nireak":"Taldea"}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg>`;
  ch.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gf=b.dataset.g;gmenu(false);render()});$("gsel").hidden=!groups.length;
  document.querySelectorAll("#tabs [data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));$("tabs").hidden=filter==="money";$("tMoney").hidden=!CAN;$("nG").classList.toggle("on",filter!=="money");$("tMoney").classList.toggle("on",filter==="money");
- if(filter==="money"&&!OPEN){$("list").innerHTML=`<div class="lkv">${LK}<h2>Irabaziak ezkutatuta</h2><p>Zenbatekoak ikusteko, egiaztatu zu zarela.</p><button class="btn pri" id="lkb">Ikusi Face ID-rekin</button></div>`;$("lkb").onclick=unlock;return}
+ if(filter==="money"&&!OPEN){$("list").innerHTML=`<div class="lkv">${LK}<h2>Irabaziak ezkutatuta</h2><p>Sakatu begia zenbatekoak ikusteko.</p><button class="btn pri" id="lkb">Erakutsi</button></div>`;$("lkb").onclick=()=>eye(true);return}
  if(filter==="money"){$("list").innerHTML=moneyView();$("list").querySelectorAll("[data-yy]").forEach(r=>{r.onclick=()=>{yrF=r.dataset.yy;render()};r.onkeydown=v=>{if(v.key==="Enter")r.onclick()}});return}
  let l=[...base].sort((a,b)=>a.date.localeCompare(b.date));
  if(filter==="up")l=l.filter(g=>g.date>=today);else if(filter==="past")l=l.filter(g=>g.date<today).reverse();
@@ -404,7 +394,8 @@ function openF(id){editId=id||null;const g=gigs.find(x=>x.id===id)||{date:today,
  document.querySelectorAll("#ov input,#ov select,#ov textarea").forEach(e=>e.disabled=!CAN||(er&&["f-group","f-date","f-time","f-city","f-venue","f-fee","f-status","f-contact","f-phone"].includes(e.id)));
  $("fs").hidden=!CAN;$("fd").hidden=!(CAN&&id)||er;$("fd").textContent="Ezabatu";$("ov").hidden=false;
  if(id&&seen&&!seen.includes(id)){ms(id);render()}}
-$("feeU").onclick=unlock;
+$("feeU").onclick=()=>eye(true);
+$("eye").onclick=()=>eye(!OPEN);
 $("new").onclick=()=>openF();
 $("fc").onclick=()=>$("ov").hidden=true;
 $("fs").onclick=()=>{const o=gigs.find(x=>x.id===editId)||{};const g={...(o.erai?{erai:o.erai,eraiGone:!!o.eraiGone}:{}),id:editId||String(Date.now()),date:$("f-date").value,time:$("f-time").value,venue:$("f-venue").value.trim(),city:$("f-city").value.trim(),fee:+$("f-fee").value||0,status:$("f-status").value,paid:$("f-paid").checked,contact:$("f-contact").value.trim(),phone:$("f-phone").value.trim(),setlist:$("f-set").value.trim(),notes:$("f-notes").value.trim(),group:$("f-group").value==="__n"?"":$("f-group").value,created:o.created||Date.now(),by:o.by||ME};
@@ -453,7 +444,7 @@ $("yrS").onchange=e=>{yrF=e.target.value;render()};
   const go=()=>{if(PEND){setTimeout(go,200);return}if(OPEN)sessionStorage.setItem("ireki","1");location.reload()};setTimeout(go,450)});
  addEventListener("touchcancel",()=>{if(!busy)back()})}
 // ---- backup ----
-$("bkb").onclick=async()=>{if(!await unlock())return;$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
+$("bkb").onclick=()=>{if(!OPEN)eye(true);$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
 $("bkc").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({gigs,groups}));$("bkm").textContent="Kopiatuta."}catch(e){$("bkt").select();$("bkm").textContent="Hautatu testua eta kopiatu eskuz."}};
 $("bki").onclick=()=>{try{const o=JSON.parse($("bkt").value),a=Array.isArray(o)?o:o.gigs;if(!Array.isArray(a))throw 0;gigs=a.filter(g=>g&&g.date);if(Array.isArray(o.groups))groups=o.groups;save();saveG();render();$("bkm").textContent=`${gigs.length} kontzertu inportatuta.`}catch(e){$("bkm").textContent="Testua ez da kopia baliozkoa."}};
 $("bkf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("bkt").value=await f.text();$("bki").click()};
@@ -463,7 +454,7 @@ function gate(msg,mode){$("gate").hidden=false;$("gmsg").textContent=msg;$("gin"
  try{firebase.initializeApp(CFG.firebase);auth=firebase.auth();fs=firebase.firestore();fs.settings({ignoreUndefinedProperties:true,merge:true});fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}
  catch(e){gate("Ezin izan da Firebase kargatu. Begiratu konexioa eta saiatu berriro.");return}
  const root="nireKontzertuak/datuak/",opt={includeMetadataChanges:true};
- const out=()=>{try{localStorage.removeItem(PKK)}catch(e){}return auth.signOut().then(()=>location.reload())};$("lo").onclick=out;$("gout").onclick=out;
+ const out=()=>auth.signOut().then(()=>location.reload());$("lo").onclick=out;$("gout").onclick=out;
  $("gin").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){const c=e&&e.code;if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")auth.signInWithRedirect(p);else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")gate("Ezin izan da saioa hasi ("+(c||e)+").","in")}};
  auth.getRedirectResult().catch(()=>{});
  auth.onAuthStateChanged(async u=>{
