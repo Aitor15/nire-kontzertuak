@@ -36,14 +36,22 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .stats{position:relative;display:flex;justify-content:space-between;gap:12px;padding:16px 0 14px}
 .st b{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .st span{font-size:14px;color:var(--mut)}
-.chips{position:relative;display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--bd2);background:transparent;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
-.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
-.tabs{position:relative;display:flex;gap:22px;margin-top:14px;border-bottom:1px solid var(--bd)}
-.tabs button{padding:11px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font-size:16px;font-weight:500;color:var(--mut)}
-.tabs button.on{color:var(--fg);border-color:var(--ac);font-weight:600}
+.tabs{position:relative;display:flex;align-items:center;gap:18px;margin-top:6px;border-bottom:1px solid var(--bd)}
+.tabs [data-f]{flex:none;padding:12px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font-size:16px;font-weight:500;color:var(--mut)}
+.tabs [data-f].on{color:var(--fg);border-color:var(--ac);font-weight:600}
+#gsel{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:1;min-width:0;padding:12px 0;border:0;background:none;font-size:16px;font-weight:700}
+#gsel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gsel svg{flex:none;width:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#gsel[aria-expanded=true] svg{transform:rotate(180deg)}
+.chips{position:absolute;z-index:6;right:0;top:calc(100% + 8px);width:min(250px,100%);max-height:min(420px,60vh);overflow:auto;padding:6px;border-radius:16px;background:var(--sf);border:1px solid var(--bd2);box-shadow:0 14px 40px rgba(0,0,0,.7)}
+.chips.up{top:auto;bottom:calc(100% + 8px)}
+.chip{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:7px 10px;border:0;border-radius:11px;background:none;font-size:16px;font-weight:600;text-align:left}
+.chip i{flex:none;width:36px;height:36px;border-radius:9px;background-color:var(--c);background-position:center;background-size:cover}
+.chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{background:#43362b}.chip.on::after{content:"✓";color:var(--ac);font-weight:800}
+.chip:active{background:#43362b}
+@media (max-width:350px){.tabs{gap:12px}.tabs [data-f],#gsel{font-size:14px}#gsel .dot{display:none}}
 /* zerrenda */
 #list{position:relative}
 .mh{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--mut);padding:20px 0 10px}
@@ -100,6 +108,13 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .tk:not(.big):not(.cancel) .gn{color:color-mix(in srgb,var(--c) 34%,var(--ink))}
 .im.ph::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
 .day .im.ph .gn{color:color-mix(in srgb,var(--c) 60%,#fff)}
+/* zenbatekoak ezkutatuta */
+.lk{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+button.st{border:0;background:none;padding:0;text-align:left}
+button.st b{color:var(--ac)}
+.lkv{text-align:center;padding:70px 10px 40px}.lkv .lk{width:44px;height:44px;color:var(--ac)}
+.lkv h2{font-size:25px;margin:14px 0 6px}.lkv p{margin:0 auto 22px;max-width:32ch;line-height:1.45;color:var(--mut)}
+#feeB{margin-bottom:14px}#feeB .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:5px}#feeB span{font-size:14px;font-weight:500;color:var(--mut)}
 /* beherantz tiratu eguneratzeko */
 html{overscroll-behavior-y:none}
 #ptr{position:fixed;left:50%;top:calc(var(--sat) - 48px);width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--ac);color:var(--ao);display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.45)}
@@ -169,8 +184,7 @@ input:disabled,select:disabled{opacity:.7}
 <div id="next"></div>
 <div id="nb"></div>
 <div class="stats" id="stats"></div>
-<div class="chips" id="chips" hidden></div>
-<div class="tabs" id="tabs"><button data-f="up">Hurrengoak</button><button data-f="past">Pasatuak</button><button data-f="all">Guztiak</button></div>
+<div class="tabs" id="tabs"><button data-f="up">Hurrengoak</button><button data-f="past">Pasatuak</button><button data-f="all">Guztiak</button><button id="gsel" aria-haspopup="true" aria-expanded="false" aria-controls="chips" hidden></button><div class="chips" id="chips" hidden></div></div>
 <div id="list"></div>
 <div class="bk"><div id="mode"></div><button class="btn sm" id="bkb">Segurtasun kopia</button> <button class="btn sm" id="lo">Irten</button><div id="bkp" hidden><p>Kopiatu testu hau zure datuak gordetzeko. Berreskuratzeko, itsatsi hemen eta sakatu Inportatu.</p><textarea id="bkt"></textarea><div class="acts" style="margin-top:6px"><button class="btn sm" id="bkc">Kopiatu</button><button class="btn sm" id="bki">Inportatu</button><label class="btn sm" style="cursor:pointer;flex:1;text-align:center">Fitxategitik<input type="file" id="bkf" accept="application/json,.json" hidden></label></div><div id="bkm" style="margin-top:6px"></div></div></div>
 </main>
@@ -182,7 +196,7 @@ input:disabled,select:disabled{opacity:.7}
 <div class="g2"><label class="f">Data<input type="date" id="f-date"></label><label class="f">Ordua<input type="time" id="f-time"></label></div>
 <label class="f">Herria<input id="f-city"></label>
 <label class="f">Aretoa edo lekua<input id="f-venue" placeholder="Aretoaren izena"></label>
-<div class="g2"><label class="f fin">Katxea (€)<input type="number" inputmode="decimal" id="f-fee" min="0"></label>
+<div class="g2"><label class="f fin" id="feeL">Katxea (€)<input type="number" inputmode="decimal" id="f-fee" min="0"></label><div class="fin" id="feeB" hidden><span>Katxea (€)</span><button type="button" class="btn" id="feeU"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>Ikusi</button></div>
 <label class="f">Egoera<select id="f-status"><option value="conf">Baieztatua</option><option value="pend">Zain</option><option value="canc">Bertan behera</option></select></label></div>
 <label class="chk fin"><input type="checkbox" id="f-paid"> Kobratua</label>
 <div class="g2"><label class="f">Kontaktua<input id="f-contact"></label><label class="f">Telefonoa<input type="tel" id="f-phone"></label></div>
@@ -225,6 +239,27 @@ const gtag=g=>{const x=grp(g);return x?`<span class="gn">${esc(x.name)}</span>`:
 // Taldearen kolorea eta haren gainean irakurtzen den testu-kolorea.
 const tint=g=>{const x=grp(g),c=x&&/^#[0-9a-f]{6}$/i.test(x.color)?x.color:"#8593a8",[r,v,b]=[1,3,5].map(i=>{const n=parseInt(c.slice(i,i+2),16)/255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});
  return `--c:${c};--k:${.2126*r+.7152*v+.0722*b>.2?"#1d140c":"#fff"}`};
+// ---- zenbatekoak Face ID-rekin ----
+// Gailuko sarbide-gako bat (WebAuthn) erabiltzen da. Pantaila babesten du; datuak Firebase-ren arauek babesten dituzte.
+const LK=`<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>`,PKK="faceid_v1";
+let OPEN=sessionStorage.getItem("ireki")==="1",AUTH=false;sessionStorage.removeItem("ireki");
+const rb=n=>crypto.getRandomValues(new Uint8Array(n)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),u64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function unlock(){
+ if(OPEN)return true;if(AUTH)return false;
+ if(!window.PublicKeyCredential||!navigator.credentials){toast("Gailu honek ez du Face ID-rik edo antzekorik.");return false}
+ AUTH=true;const id=LS(PKK,null);
+ try{
+  if(id){const c=await navigator.credentials.get({publicKey:{challenge:rb(32),allowCredentials:[{type:"public-key",id:u64(id),transports:["internal"]}],userVerification:"required",timeout:60000}});
+   if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0}
+  else{const c=await navigator.credentials.create({publicKey:{challenge:rb(32),rp:{name:"Nire kontzertuak"},user:{id:rb(16),name:"Nire kontzertuak",displayName:"Nire kontzertuak"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"preferred",userVerification:"required"},timeout:60000}});
+   LSset(PKK,b64(c.rawId))}
+  OPEN=true;$("toast").hidden=true}
+ catch(e){toast(id?"Ezin izan da egiaztatu. Saiatu berriro; sarbide-gakoa ezabatu baduzu, sakatu Irten eta sartu berriro.":"Ez da Face ID aktibatu. Saiatu berriro.")}
+ AUTH=false;feeVis();render();return OPEN}
+function lock(){if(!OPEN||AUTH)return;OPEN=false;$("bkp").hidden=true;$("bkt").value="";feeVis();render()}
+// Kontzertu berrietan eremua beti ikusten da: ez dago ezer ezkutatzekorik.
+function feeVis(){const g=editId&&gigs.find(x=>x.id===editId),h=!OPEN&&!!(g&&g.fee);$("feeL").hidden=h;$("feeB").hidden=!h}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lock()});
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,7000)}
 // ---- persistence: local or shared db ----
 let U=null,AS=null;sh.ag={};sh.pushed={};
@@ -294,7 +329,8 @@ function render(){
  const pen=act.filter(g=>!g.paid&&g.date<=today).reduce((s,g)=>s+(+g.fee||0),0);
  const nxt=filter==="up"&&up[0]?up.filter(g=>g.date===up[0].date).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99")):null;
  $("stats").hidden=filter==="money";
- $("stats").innerHTML=`<div class="st"><b>${up.length}</b><span>Hurrengoak</span></div>`+(CAN?`<div class="st"><b>${eur(yr)}</b><span>${yrF==="all"?"Katxea guztira":yrF+"ko katxea"}</span></div><div class="st"><b${pen?' class="t-w"':""}>${eur(pen)}</b><span>Kobratzeko</span></div>`:"");
+ $("stats").innerHTML=`<div class="st"><b>${up.length}</b><span>Hurrengoak</span></div>`+(CAN?[[yr,yrF==="all"?"Katxea guztira":yrF+"ko katxea",""],[pen,"Kobratzeko",pen?' class="t-w"':""]].map(([n,t,c])=>OPEN?`<div class="st"><b${c}>${eur(n)}</b><span>${t}</span></div>`:`<button class="st" data-lk aria-label="${t}: ikusi Face ID-rekin"><b>${LK}</b><span>${t}</span></button>`).join(""):"");
+ $("stats").querySelectorAll("[data-lk]").forEach(b=>b.onclick=unlock);
  photos();$("next").innerHTML=nxt?(nxt.length>1?dayView(nxt):nextView(nxt[0])):"";fitNext();
  const nw=gigs.filter(isNew);let nb="";
  if(nw.length)nb+=`<div class="nb"><span>${nw.length===1?"Kontzertu berri 1":nw.length+" kontzertu berri"} zure taldeetan</span><button class="btn sm" id="nbs">Ikusita</button></div>`;
@@ -305,10 +341,12 @@ function render(){
  const e1=$("nbs");if(e1)e1.onclick=()=>{nw.forEach(g=>seen.push(g.id));LSset("vistos_v1",seen);render()};
  
  const e3=$("nbm");if(e3)e3.onclick=()=>{gigs=L.g.map(g=>({...g,created:g.created||Date.now(),by:g.by||ME}));groups=L.r.map(g=>({...g,ids:g.ids||[]}));sync("gigs");render()};
- const ch=$("chips"),cb=(id,t,c)=>`<button class="chip${gf===id?" on":""}" aria-pressed="${gf===id}" data-g="${esc(id)}">${c?`<i class="dot" style="--c:${esc(c)}"></i>`:""}${esc(t)}</button>`;
- ch.innerHTML=cb("all","Guztiak")+(mine.length?cb("mine","Nire taldeak"):"")+groups.map(g=>cb(g.id,g.name,g.color)).join("");
- ch.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gf=b.dataset.g;render()});ch.hidden=!groups.length||filter==="money";
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));$("tabs").hidden=filter==="money";$("tMoney").hidden=!CAN;$("nG").classList.toggle("on",filter!=="money");$("tMoney").classList.toggle("on",filter==="money");
+ const ch=$("chips"),cur=groups.find(g=>g.id===gf),cb=(id,t,c,k)=>`<button class="chip${gf===id?" on":""}" aria-pressed="${gf===id}" data-g="${esc(id)}"><i${k?` class="${k}"`:""} style="--c:${esc(c)}"></i><span>${esc(t)}</span></button>`;
+ ch.innerHTML=cb("all","Talde guztiak","var(--pp)")+(mine.length?cb("mine","Nire taldeak","var(--ac)"):"")+groups.map((g,i)=>cb(g.id,g.name,g.color,gsrc(g)?"ph-"+i:"")).join("");
+ $("gsel").innerHTML=(cur?`<i class="dot" style="--c:${esc(cur.color)}"></i>`:"")+`<span>${cur?esc(cur.name):gf==="mine"?"Nireak":"Taldea"}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg>`;
+ ch.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gf=b.dataset.g;gmenu(false);render()});$("gsel").hidden=!groups.length;
+ document.querySelectorAll("#tabs [data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));$("tabs").hidden=filter==="money";$("tMoney").hidden=!CAN;$("nG").classList.toggle("on",filter!=="money");$("tMoney").classList.toggle("on",filter==="money");
+ if(filter==="money"&&!OPEN){$("list").innerHTML=`<div class="lkv">${LK}<h2>Irabaziak ezkutatuta</h2><p>Zenbatekoak ikusteko, egiaztatu zu zarela.</p><button class="btn pri" id="lkb">Ikusi Face ID-rekin</button></div>`;$("lkb").onclick=unlock;return}
  if(filter==="money"){$("list").innerHTML=moneyView();$("list").querySelectorAll("[data-yy]").forEach(r=>{r.onclick=()=>{yrF=r.dataset.yy;render()};r.onkeydown=v=>{if(v.key==="Enter")r.onclick()}});return}
  let l=[...base].sort((a,b)=>a.date.localeCompare(b.date));
  if(filter==="up")l=l.filter(g=>g.date>=today);else if(filter==="past")l=l.filter(g=>g.date<today).reverse();
@@ -317,17 +355,17 @@ function render(){
   let h="";if(k!==mon){mon=k;h=`<h2 class="mh">${HIL[d.getMonth()]}${yrF==="all"?" "+k.slice(0,4):""}</h2>`}
   const info=[g.city?g.venue:"",g.time].filter(Boolean).map(esc).join(", "),notes=[isNew(g)?'<span class="t-w">Berria</span>':"",g.eraiGone?'<span class="t-b">Ez dago ERAIn</span>':"",g.setlist?esc(g.setlist):""].filter(Boolean).join(", ");
   const sts=g.status==="canc"||g.status==="pend"?`<span class="${s[1]}">${s[0]}</span>`:past&&CAN&&g.fee?`<span class="${g.paid?"t-ok":"t-w"}">${g.paid?"Kobratua":"Kobratu gabe"}</span>`:g.paid&&CAN&&g.fee?'<span class="t-ok">Kobratua</span>':"";
-  return `${h}<div class="tk${past?" past":""}${g.status==="canc"?" cancel":""}" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><div class="${imc(g)}"><b>${d.getDate()}</b><span>${EG7[d.getDay()]}</span></div><div class="i"><h3>${esc(g.city||g.venue||"Izenik gabe")}</h3>${info?`<p>${info}</p>`:""}${grp(g)?`<p>${gtag(g)}</p>`:""}${notes?`<p>${notes}</p>`:""}</div><div class="e">${CAN&&g.fee?`<span class="fee">${eur(g.fee)}</span>`:""}${sts}</div></div>`}).join(""):nxt?"":`<div class="empty">${filter==="up"?"Ez dago hurrengo kontzerturik.":"Ez dago kontzerturik hemen."}${CAN?"<br>Sakatu + bat gehitzeko.":""}</div>`;
+  return `${h}<div class="tk${past?" past":""}${g.status==="canc"?" cancel":""}" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><div class="${imc(g)}"><b>${d.getDate()}</b><span>${EG7[d.getDay()]}</span></div><div class="i"><h3>${esc(g.city||g.venue||"Izenik gabe")}</h3>${info?`<p>${info}</p>`:""}${grp(g)?`<p>${gtag(g)}</p>`:""}${notes?`<p>${notes}</p>`:""}</div><div class="e">${CAN&&OPEN&&g.fee?`<span class="fee">${eur(g.fee)}</span>`:""}${sts}</div></div>`}).join(""):nxt?"":`<div class="empty">${filter==="up"?"Ez dago hurrengo kontzerturik.":"Ez dago kontzerturik hemen."}${CAN?"<br>Sakatu + bat gehitzeko.":""}</div>`;
  document.querySelectorAll("[data-id]").forEach(e=>{e.onclick=()=>openF(e.dataset.id);e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();openF(e.dataset.id)}}});
 }
 // ---- hurrengo kontzertua ----
 const nxNotes=g=>{const s=ST[g.status]||ST.conf;return[g.status==="pend"?`<span class="${s[1]}">${s[0]}</span>`:"",isNew(g)?'<span class="t-w">Berria</span>':"",g.eraiGone?'<span class="t-b">Ez dago ERAIn</span>':"",g.setlist?esc(g.setlist):""].filter(Boolean).join(", ")};
 function nextView(g){const d=dd(g.date);
  const lines=[HIL[d.getMonth()]+(g.time?", "+esc(g.time):""),g.city?esc(g.venue):"",gtag(g),nxNotes(g)].filter(Boolean);
- return `<div class="tk big" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><div class="${imc(g)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2></div><div class="b"><b>${d.getDate()}</b><div>${lines.join("<br>")}</div><div>${when(g.date)}${CAN&&g.fee?"<br>"+eur(g.fee):""}</div></div></div>`}
+ return `<div class="tk big" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><div class="${imc(g)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2></div><div class="b"><b>${d.getDate()}</b><div>${lines.join("<br>")}</div><div>${when(g.date)}${CAN&&OPEN&&g.fee?"<br>"+eur(g.fee):""}</div></div></div>`}
 // Egun berean kontzertu bat baino gehiago: sarrera bakarra, kontzertu bakoitza bere argazkiarekin.
 function dayView(a){const d=dd(a[0].date),tot=a.reduce((s,g)=>s+(+g.fee||0),0);
- return `<div class="tk big day">${a.map(g=>`<div class="${imc(g)}" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2><p><span>${[gtag(g),[g.city?esc(g.venue):"",esc(g.time)].filter(Boolean).join(", "),nxNotes(g)].filter(Boolean).join("&ensp;")}</span>${CAN&&g.fee?`<span>${eur(g.fee)}</span>`:""}</p></div>`).join("")}<div class="b"><b>${d.getDate()}</b><div>${HIL[d.getMonth()]}<br>${a.length} kontzertu</div><div>${when(a[0].date)}${CAN&&tot?"<br>"+eur(tot):""}</div></div></div>`}
+ return `<div class="tk big day">${a.map(g=>`<div class="${imc(g)}" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2><p><span>${[gtag(g),[g.city?esc(g.venue):"",esc(g.time)].filter(Boolean).join(", "),nxNotes(g)].filter(Boolean).join("&ensp;")}</span>${CAN&&OPEN&&g.fee?`<span>${eur(g.fee)}</span>`:""}</p></div>`).join("")}<div class="b"><b>${d.getDate()}</b><div>${HIL[d.getMonth()]}<br>${a.length} kontzertu</div><div>${when(a[0].date)}${CAN&&OPEN&&tot?"<br>"+eur(tot):""}</div></div></div>`}
 // Herriaren izena sarreraren zabalerara egokitu; oso luzea bada, hainbat lerrotan.
 function fitNext(){document.querySelectorAll(".big h2").forEach(h=>{const day=!!h.closest(".day"),max=day?44:62,min=day?30:40;h.style.whiteSpace="nowrap";h.style.fontSize="";
  const k=h.clientWidth/h.scrollWidth;if(k<1){const px=Math.floor(max*k);if(px>=min)h.style.fontSize=px+"px";else{h.style.whiteSpace="";h.style.fontSize=min+"px"}}})}
@@ -362,10 +400,11 @@ function openF(id){editId=id||null;const g=gigs.find(x=>x.id===id)||{date:today,
  $("ft").textContent=id?(CAN?"Kontzertua editatu":"Kontzertua"):"Kontzertu berria";
  F.forEach(k=>$("f-"+k).value=g[k==="set"?"setlist":k]||"");$("f-status").value=g.status||"conf";$("f-paid").checked=!!g.paid;
  fillG(id?(g.group||""):(gf==="all"||gf==="mine"?"":gf));
- const gr=groups.find(x=>x.id===g.group);const er=g.erai&&!g.eraiGone;$("fi").hidden=!g.erai;$("fi").textContent=er?"ERAItik sinkronizatua: data, lekua, katxea eta egoera ERAIko aplikazioan aldatzen dira.":"Kontzertu hau jada ez dago ERAIko aplikazioan.";
+ feeVis();const er=g.erai&&!g.eraiGone;$("fi").hidden=!g.erai;$("fi").textContent=er?"ERAItik sinkronizatua: data, lekua, katxea eta egoera ERAIko aplikazioan aldatzen dira.":"Kontzertu hau jada ez dago ERAIko aplikazioan.";
  document.querySelectorAll("#ov input,#ov select,#ov textarea").forEach(e=>e.disabled=!CAN||(er&&["f-group","f-date","f-time","f-city","f-venue","f-fee","f-status","f-contact","f-phone"].includes(e.id)));
  $("fs").hidden=!CAN;$("fd").hidden=!(CAN&&id)||er;$("fd").textContent="Ezabatu";$("ov").hidden=false;
  if(id&&seen&&!seen.includes(id)){ms(id);render()}}
+$("feeU").onclick=unlock;
 $("new").onclick=()=>openF();
 $("fc").onclick=()=>$("ov").hidden=true;
 $("fs").onclick=()=>{const o=gigs.find(x=>x.id===editId)||{};const g={...(o.erai?{erai:o.erai,eraiGone:!!o.eraiGone}:{}),id:editId||String(Date.now()),date:$("f-date").value,time:$("f-time").value,venue:$("f-venue").value.trim(),city:$("f-city").value.trim(),fee:+$("f-fee").value||0,status:$("f-status").value,paid:$("f-paid").checked,contact:$("f-contact").value.trim(),phone:$("f-phone").value.trim(),setlist:$("f-set").value.trim(),notes:$("f-notes").value.trim(),group:$("f-group").value==="__n"?"":$("f-group").value,created:o.created||Date.now(),by:o.by||ME};
@@ -373,7 +412,7 @@ $("fs").onclick=()=>{const o=gigs.find(x=>x.id===editId)||{};const g={...(o.erai
  const i=gigs.findIndex(x=>x.id===g.id);if(i>=0)gigs[i]=g;else gigs.push(g);if(DB&&seen)seen.push(g.id);save();$("ov").hidden=true;render()};
 $("fd").onclick=()=>{if($("fd").textContent!=="Ziur?"){$("fd").textContent="Ziur?";return}gigs=gigs.filter(x=>x.id!==editId);save();$("ov").hidden=true;render()};
 $("ov").onclick=e=>{if(e.target===$("ov"))$("ov").hidden=true};
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+document.querySelectorAll("#tabs [data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 // ---- groups ----
 function openG(){$("gov").hidden=false;$("ga").hidden=!CAN;drawG()}
 function drawG(){const Q=$("gl");
@@ -391,6 +430,11 @@ function drawG(){const Q=$("gl");
 $("ga").onclick=()=>{groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.length+1),color:PAL[groups.length%PAL.length],ids:[]});saveG();drawG();render()};
 $("gc").onclick=()=>{const v=$("f-group").value;$("gov").hidden=true;fillG(v&&v!=="__n"?v:"")};
 $("gb").onclick=openG;
+// ---- taldea aukeratzeko menua: behean lekurik ez badago, gora irekitzen da ----
+function gmenu(on){const m=$("chips"),b=$("gsel");m.hidden=!on;b.setAttribute("aria-expanded",on);if(on){m.classList.remove("up");const r=m.getBoundingClientRect();if(r.bottom>document.querySelector(".nv").getBoundingClientRect().top&&b.getBoundingClientRect().top>r.height)m.classList.add("up")}}
+$("gsel").onclick=()=>gmenu($("chips").hidden);
+document.addEventListener("click",e=>{if(!$("chips").hidden&&!e.target.closest("#chips,#gsel")){gmenu(false);e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chips").hidden){gmenu(false);$("gsel").focus()}});
 addEventListener("resize",()=>{fitNext()});if(document.fonts)document.fonts.ready.then(fitNext);
 $("nG").onclick=()=>{filter="up";render();scrollTo(0,0)};
 $("tMoney").onclick=()=>{filter="money";render();scrollTo(0,0)};
@@ -406,10 +450,10 @@ $("yrS").onchange=e=>{yrF=e.target.value;render()};
   pull=Math.max(0,d);put(Math.min(100,pull*.75),pull*2.4)},{passive:true});
  addEventListener("touchend",()=>{if(y0===null)return;if(pull<MIN){back();return}
   busy=true;y0=null;P.classList.add("back","go");put(70);P.setAttribute("aria-label","Eguneratzen");
-  const go=()=>PEND?setTimeout(go,200):location.reload();setTimeout(go,450)});
+  const go=()=>{if(PEND){setTimeout(go,200);return}if(OPEN)sessionStorage.setItem("ireki","1");location.reload()};setTimeout(go,450)});
  addEventListener("touchcancel",()=>{if(!busy)back()})}
 // ---- backup ----
-$("bkb").onclick=()=>{$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
+$("bkb").onclick=async()=>{if(!await unlock())return;$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
 $("bkc").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({gigs,groups}));$("bkm").textContent="Kopiatuta."}catch(e){$("bkt").select();$("bkm").textContent="Hautatu testua eta kopiatu eskuz."}};
 $("bki").onclick=()=>{try{const o=JSON.parse($("bkt").value),a=Array.isArray(o)?o:o.gigs;if(!Array.isArray(a))throw 0;gigs=a.filter(g=>g&&g.date);if(Array.isArray(o.groups))groups=o.groups;save();saveG();render();$("bkm").textContent=`${gigs.length} kontzertu inportatuta.`}catch(e){$("bkm").textContent="Testua ez da kopia baliozkoa."}};
 $("bkf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("bkt").value=await f.text();$("bki").click()};
@@ -419,7 +463,7 @@ function gate(msg,mode){$("gate").hidden=false;$("gmsg").textContent=msg;$("gin"
  try{firebase.initializeApp(CFG.firebase);auth=firebase.auth();fs=firebase.firestore();fs.settings({ignoreUndefinedProperties:true,merge:true});fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}
  catch(e){gate("Ezin izan da Firebase kargatu. Begiratu konexioa eta saiatu berriro.");return}
  const root="nireKontzertuak/datuak/",opt={includeMetadataChanges:true};
- const out=()=>auth.signOut().then(()=>location.reload());$("lo").onclick=out;$("gout").onclick=out;
+ const out=()=>{try{localStorage.removeItem(PKK)}catch(e){}return auth.signOut().then(()=>location.reload())};$("lo").onclick=out;$("gout").onclick=out;
  $("gin").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){const c=e&&e.code;if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")auth.signInWithRedirect(p);else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")gate("Ezin izan da saioa hasi ("+(c||e)+").","in")}};
  auth.getRedirectResult().catch(()=>{});
  auth.onAuthStateChanged(async u=>{
