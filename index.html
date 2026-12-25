@@ -1,10 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nire kontzertuak</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kontzertuak">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
 <style>
 :root{--bg:#0b1220;--fg:#f3f5f9;--card:rgba(23,32,46,.16);--mut:#8593a8;--bd:#2a3648;--ac:#ffb627;--ao:#2a1a00;--ok:#3ddc97;--warn:#ffb627;--bad:#ff6b6b;color-scheme:dark;
@@ -100,9 +107,15 @@ html.has-gbg body{background:transparent}
 .st,.gig,.mt,.m3>div,.mr,.mo{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .gph{display:flex;align-items:center;gap:8px;margin:-2px 0 8px}
 .gth{width:44px;height:30px;border-radius:6px;background:center/cover no-repeat;border:1px solid var(--bd);flex:none}
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 60% at 50% 0%,#16243d 0%,#0b1220 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#gate[hidden]{display:none}#gate img{width:96px;height:96px;border-radius:22px}#gate p{margin:0;color:var(--mut);max-width:34ch;line-height:1.45}
+#gate .btn{padding:14px 22px;font-size:16px}
+.er{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;margin:0 0 12px}
+input:disabled,select:disabled{opacity:.6}
 </style>
 </head>
 <body>
+<div id="gate"><img src="icon-192.png" alt=""><h1 class="ttl" style="align-items:center"><span class="t1">Nire</span><span class="t2">Kontzertuak</span></h1><p id="gmsg">Kargatzen…</p><button class="btn pri" id="gin" hidden>Sartu Google-rekin</button><button class="btn" id="gout" hidden>Irten</button></div>
 <div id="bgc" aria-hidden="true"></div>
 <main>
 <div class="top"><h1 class="ttl"><span class="t1">Nire</span><span class="t2">Kontzertuak</span></h1><label class="ysel"><span>Urtea</span><select id="yrS" aria-label="Urtea"></select></label></div>
@@ -113,11 +126,11 @@ html.has-gbg body{background:transparent}
 <div class="chips" id="chips" hidden></div>
 <div class="tabs" id="tabs"><button data-f="up">Hurrengoak</button><button data-f="past">Pasatuak</button><button data-f="all">Guztiak</button><button data-f="money" id="tMoney">💶 Irabaziak</button></div>
 <div id="list"></div>
-<div class="bk"><button class="btn sm" id="bkb">Segurtasun kopia</button><div id="bkp" hidden><p style="font-size:12px;color:var(--mut)">Kopiatu testu hau zure datuak gordetzeko. Berreskuratzeko, itsatsi hemen eta sakatu Inportatu.</p><textarea id="bkt"></textarea><div class="acts" style="margin-top:6px"><button class="btn sm" id="bkc">Kopiatu</button><button class="btn sm" id="bki">Inportatu</button></div><div id="bkm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div></div>
+<div class="bk"><button class="btn sm" id="bkb">Segurtasun kopia</button> <button class="btn sm" id="lo">Irten</button><div id="bkp" hidden><p style="font-size:12px;color:var(--mut)">Kopiatu testu hau zure datuak gordetzeko. Berreskuratzeko, itsatsi hemen eta sakatu Inportatu.</p><textarea id="bkt"></textarea><div class="acts" style="margin-top:6px"><button class="btn sm" id="bkc">Kopiatu</button><button class="btn sm" id="bki">Inportatu</button><label class="btn sm" style="cursor:pointer;flex:1;text-align:center">Fitxategitik<input type="file" id="bkf" accept="application/json,.json" hidden></label></div><div id="bkm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div></div>
 </main>
 <div class="ov" id="ov" hidden><div class="sheet">
 <h2 id="ft">Kontzertu berria</h2>
-<div class="mut" id="fi" style="margin:-6px 0 8px"></div>
+<div class="er" id="fi" hidden></div>
 <label class="f">Taldea<select id="f-group"></select></label>
 <div class="g2"><label class="f">Data<input type="date" id="f-date"></label><label class="f">Ordua<input type="time" id="f-time"></label></div>
 <label class="f">Herria<input id="f-city"></label>
@@ -132,6 +145,10 @@ html.has-gbg body{background:transparent}
 </div></div>
 <div id="toast" hidden></div>
 <div class="ov" id="gov" hidden><div class="sheet"><h2>Nire taldeak</h2><div id="gl"></div><div class="acts" style="margin-top:10px"><button class="btn" id="ga">+ Taldea gehitu</button><button class="btn pri" id="gc">Eginda</button></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY="conciertos_v1",GK="grupos_v1";
@@ -181,14 +198,37 @@ const save=()=>later("gigs"),saveG=()=>later("groups");
 function subs(){
  const unique=()=>{const m={};gigs.forEach(g=>{if(g.group&&!m[g.group])m[g.group]={id:g.group,name:g.gname||"Grupo",color:g.gcolor||"#888",photo:g.gphoto||""}});return Object.values(m)};
  if(CAN){
-  DB.collection("gigs").onSnapshot(s=>{gigs=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.date);sh.gigs={};sh.pushed={};gigs.forEach(g=>{sh.gigs[g.id]=JSON.stringify(g);sh.pushed[g.id]=g.pushed||[];(g.pushed||[]).forEach(u=>{sh.ag[u+"/"+g.id]=sh.ag[u+"/"+g.id]||"?"})});render()},()=>{});
-  DB.collection("groups").onSnapshot(s=>{if(PEND)return;groups=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.id);sh.groups={};groups.forEach(g=>sh.groups[g.id]=JSON.stringify(g));render()},()=>{});
+  DB.collection("gigs").onSnapshot(s=>{E.g=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;gigs=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.date);sh.gigs={};sh.pushed={};gigs.forEach(g=>{sh.gigs[g.id]=JSON.stringify(g);sh.pushed[g.id]=g.pushed||[];(g.pushed||[]).forEach(u=>{sh.ag[u+"/"+g.id]=sh.ag[u+"/"+g.id]||"?"})});if(!YR0&&gigs.length){YR0=true;const n=gigs.filter(g=>g.date>=today&&g.status!=="canc").map(g=>g.date).sort()[0];if(n)yrF=n.slice(0,4)}render();eraiSync()},denied);
+  DB.collection("groups").onSnapshot(s=>{E.r=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;if(PEND)return;groups=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.id);sh.groups={};groups.forEach(g=>sh.groups[g.id]=JSON.stringify(g));render();eraiSync()},denied);
+  DB.bolos(s=>{E.b=s.metadata.fromCache?null:s.docs.map(d=>({...cl(d.data()),id:d.id}));eraiSync()},()=>toast("⚠ Ezin izan dira ERAIko kontzertuak irakurri."));
  }else if(ME){let f1=false;
   DB.collection("agenda/"+ME+"/gigs").onSnapshot(s=>{const add=[];if(f1)s.docChanges().forEach(c=>{if(c.type==="added")add.push(cl(c.doc.data()))});
    gigs=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.date);groups=unique();
    if(seen===null){seen=gigs.map(g=>g.id);LSset("vistos_v1",seen)}
    f1=true;render();const n=add.filter(rel);if(n.length)toast(`🔔 Kontzertu berria: ${n[0].city||n[0].venue||"izenik gabe"} · ${dd(n[0].date).toLocaleDateString("eu-ES",{day:"numeric",month:"short"})}${n.length>1?` (+${n.length-1} gehiago)`:""}`)},()=>{});
  }}
+// ---- ERAI: baieztatutako kontzertuak zuzenean ERAIren datu-basetik (irakurri bakarrik) ----
+let YR0=false;const E={g:false,r:false,b:null,off:false},EG="g1794635950221",NI="51r4q59660vdrn9p17xi";
+const nrm=x=>String(x||"").trim().toLocaleLowerCase("eu").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const ttl=x=>{x=String(x||"").trim();return x===x.toLocaleUpperCase("eu")?x.toLocaleLowerCase("eu").replace(/(^|[\s(\-\/])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase("eu")):x};
+const cln=x=>String(x||"").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").replace(/\u00a0/g," ").trim(),PH=/^\+?[\d\s().-]{9,}$/;
+function fromBolo(b){let c=cln(b.kontaktua),p=cln(b.kontaktuTel);if(PH.test(c)){p=p||c;c=""}
+ return{date:b.fecha,time:b.ordua||"",city:ttl(b.evento),venue:String(b.helbidea||"").trim(),fee:+b.pagoIntegrante||0,contact:c,phone:p}}
+function eraiSync(){if(E.off||PEND||!E.g||!E.r||!E.b||!groups.some(g=>g.id===EG))return;
+ const berri=[],seenB=new Set(),W=(id,o,m)=>DB.doc("gigs/"+id).set(o,m).catch(()=>{E.off=true;toast("⚠ Ezin izan dira ERAIko kontzertuak gorde.")});
+ const used=new Set();
+ E.b.forEach(b=>{if(!b.fecha)return;seenB.add(b.id);
+  const ok=!b.zalantzan&&(!Array.isArray(b.tocan)||!b.tocan.length||b.tocan.includes(NI)),w=fromBolo(b);
+  const g=gigs.find(x=>x.erai===b.id)||gigs.find(x=>x.group===EG&&!x.erai&&!used.has(x.id)&&x.date===w.date&&nrm(x.city)===nrm(w.city));
+  const hr=(a,z)=>a?a+(z?"–"+z:""):"",nt=[[hr(b.ordua,b.amaiera),hr(b.ordua2,b.amaiera2)].filter(x=>x.includes("–")||(x&&x!==b.ordua)).join(" / "),String(b.fitxaOharrak||"").trim()].filter(Boolean).join("\n");
+  if(!g){if(!ok)return;const id="erai_"+b.id;W(id,{...w,id,erai:b.id,group:EG,status:"conf",paid:false,setlist:"",notes:nt,pushed:[],created:Date.now(),by:ME});berri.push(w);return}
+  used.add(g.id);const d={};Object.keys(w).forEach(k=>{if(w[k]!==""&&(k==="city"?nrm(g.city)!==nrm(w.city):g[k]!==w[k]))d[k]=w[k]});
+  if(g.time&&!w.time)d.time="";if(!w.contact&&PH.test(cln(g.contact)))d.contact="";
+  const st=ok?"conf":"pend";if(g.status!==st)d.status=st;if(g.erai!==b.id)d.erai=b.id;if(g.eraiGone)d.eraiGone=false;if(!g.notes&&nt)d.notes=nt;
+  if(Object.keys(d).length)W(g.id,d,{merge:true})});
+ gigs.forEach(g=>{if(g.erai&&!seenB.has(g.erai)&&!g.eraiGone)W(g.id,{eraiGone:true},{merge:true})});
+ if(berri.length)toast(`🔔 ERAI: ${berri.length===1?"kontzertu berria · "+berri[0].city+" · "+dd(berri[0].date).toLocaleDateString("eu-ES",{day:"numeric",month:"short"}):berri.length+" kontzertu berri"}`)}
+const denied=e=>gate(e&&e.code==="permission-denied"?"Firebase-k ez du baimenik ematen datu hauek irakurtzeko. Segurtasun-arauak falta dira.":"Errorea datuak kargatzean: "+(e&&e.code||e),"out");
 // ---- screen ----
 function render(){
  document.body.classList.toggle("nofin",!CAN);$("new").hidden=!CAN;document.querySelector(".bk").hidden=!CAN;
@@ -218,7 +258,7 @@ function render(){
  $("list").innerHTML=l.length?l.map(g=>{const d=dd(g.date),s=ST[g.status]||ST.conf,past=g.date<today;
   return `<div class="gig${past?" past":""}${g.status==="canc"?" cancel":""}" data-id="${esc(g.id)}"><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("eu-ES",{month:"short"}).replace(".","")}</span></div>
   <div class="inf"><h3>${esc(g.city||g.venue||"Izenik gabe")}</h3><p>${[g.city?g.venue:"",g.time].filter(Boolean).map(esc).join(" · ")}${(g.city&&g.venue)||g.time?" · ":""}${when(g.date)}</p>
-  <div class="tags">${isNew(g)?'<span class="tag t-w">Berria</span>':""}${gtag(g)}<span class="tag ${s[1]}">${s[0]}</span>${CAN&&g.fee?`<span class="tag ${g.paid?"t-ok":"t-w"}">${g.paid?"Kobratua":"Kobratu gabe"}</span>`:""}${g.setlist?`<span class="tag" style="color:var(--mut)">${esc(g.setlist)}</span>`:""}<span class="fee">${CAN&&g.fee?eur(g.fee):""}</span></div></div></div>`}).join(""):`<div class="empty">${filter==="up"?"Ez dago hurrengo kontzerturik.":"Ez dago kontzerturik hemen."}${CAN?"<br>Sakatu “+ Berria” bat gehitzeko.":""}</div>`;
+  <div class="tags">${isNew(g)?'<span class="tag t-w">Berria</span>':""}${gtag(g)}${g.eraiGone?'<span class="tag t-b">Ez dago ERAIn</span>':""}<span class="tag ${s[1]}">${s[0]}</span>${CAN&&g.fee?`<span class="tag ${g.paid?"t-ok":"t-w"}">${g.paid?"Kobratua":"Kobratu gabe"}</span>`:""}${g.setlist?`<span class="tag" style="color:var(--mut)">${esc(g.setlist)}</span>`:""}<span class="fee">${CAN&&g.fee?eur(g.fee):""}</span></div></div></div>`}).join(""):`<div class="empty">${filter==="up"?"Ez dago hurrengo kontzerturik.":"Ez dago kontzerturik hemen."}${CAN?"<br>Sakatu “+ Berria” bat gehitzeko.":""}</div>`;
  document.querySelectorAll(".gig").forEach(e=>e.onclick=()=>openF(e.dataset.id));
  applyBg();
 }
@@ -235,8 +275,10 @@ function moneyView(){const sum=a=>a.reduce((s,g)=>s+(+g.fee||0),0);
  <h3 class="mh">Taldeka · ${lbl}</h3>${rows.length?rows.map(r=>`<div class="mr"><div class="mn"><b style="color:${esc(r.color)}">${esc(r.name)}</b><small>${r.n} kontzertu${r.fut?` · ${eur(r.fut)} hurrengoetan`:""}${r.owe?` · ${eur(r.owe)} kobratzeko`:""}</small></div><b class="ma">${eur(r.tot)}</b></div>`).join(""):`<div class="empty">Ez dago kontzerturik ${yrF==="all"?"":yrF+"an"}.</div>`}
  <p class="hint" style="margin-top:10px">Bertan behera dauden kontzertuak ez dira kontatzen. Katxea kontzertu bakoitzaren fitxan jartzen da.</p></div>`}
 // ---- taldeen atzeko argazkiak ----
-function shrink(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(0),"image/jpeg",.82)};im.onerror=ko;im.src=u})}
-const gsrc=g=>g?(g.photo?"/_blob/"+g.photo:(g.photoData||"")):"";
+function shrink(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{let max=1400,q=.82,out="";
+ for(let i=0;i<8;i++){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<600000)break;max*=.8;q=Math.max(.6,q-.05)}
+ URL.revokeObjectURL(u);out.length<900000?ok(out):ko(0)};im.onerror=ko;im.src=u})}
+const gsrc=g=>g?(g.photoData||""):"";
 function applyBg(){const r=document.documentElement,C=$("bgc"),g=groups.find(x=>x.id===gf),src=gsrc(g);
  const all=gf==="all"||gf==="mine"?groups.filter(x=>gf==="all"||mine.includes(x.id)).map(gsrc).filter(Boolean):[];
  if(src){r.style.setProperty("--gbg",`url("${src}")`);r.classList.add("has-gbg");C.classList.remove("on")}
@@ -254,13 +296,13 @@ function openF(id){editId=id||null;const g=gigs.find(x=>x.id===id)||{date:today,
  $("ft").textContent=id?(CAN?"Kontzertua editatu":"Kontzertua"):"Kontzertu berria";
  F.forEach(k=>$("f-"+k).value=g[k==="set"?"setlist":k]||"");$("f-status").value=g.status||"conf";$("f-paid").checked=!!g.paid;
  fillG(id?(g.group||""):(gf==="all"||gf==="mine"?"":gf));
- const gr=groups.find(x=>x.id===g.group);$("fi").textContent="";
- document.querySelectorAll("#ov input,#ov select,#ov textarea").forEach(e=>e.disabled=!CAN);
- $("fs").hidden=!CAN;$("fd").hidden=!(CAN&&id);$("fd").textContent="Ezabatu";$("ov").hidden=false;
+ const gr=groups.find(x=>x.id===g.group);const er=g.erai&&!g.eraiGone;$("fi").hidden=!g.erai;$("fi").textContent=er?"ERAItik sinkronizatua: data, lekua, katxea eta egoera ERAIko aplikazioan aldatzen dira.":"Kontzertu hau jada ez dago ERAIko aplikazioan.";
+ document.querySelectorAll("#ov input,#ov select,#ov textarea").forEach(e=>e.disabled=!CAN||(er&&["f-group","f-date","f-time","f-city","f-venue","f-fee","f-status","f-contact","f-phone"].includes(e.id)));
+ $("fs").hidden=!CAN;$("fd").hidden=!(CAN&&id)||er;$("fd").textContent="Ezabatu";$("ov").hidden=false;
  if(id&&seen&&!seen.includes(id)){ms(id);render()}}
 $("new").onclick=()=>openF();
 $("fc").onclick=()=>$("ov").hidden=true;
-$("fs").onclick=()=>{const o=gigs.find(x=>x.id===editId)||{};const g={id:editId||String(Date.now()),date:$("f-date").value,time:$("f-time").value,venue:$("f-venue").value.trim(),city:$("f-city").value.trim(),fee:+$("f-fee").value||0,status:$("f-status").value,paid:$("f-paid").checked,contact:$("f-contact").value.trim(),phone:$("f-phone").value.trim(),setlist:$("f-set").value.trim(),notes:$("f-notes").value.trim(),group:$("f-group").value==="__n"?"":$("f-group").value,created:o.created||Date.now(),by:o.by||ME};
+$("fs").onclick=()=>{const o=gigs.find(x=>x.id===editId)||{};const g={...(o.erai?{erai:o.erai,eraiGone:!!o.eraiGone}:{}),id:editId||String(Date.now()),date:$("f-date").value,time:$("f-time").value,venue:$("f-venue").value.trim(),city:$("f-city").value.trim(),fee:+$("f-fee").value||0,status:$("f-status").value,paid:$("f-paid").checked,contact:$("f-contact").value.trim(),phone:$("f-phone").value.trim(),setlist:$("f-set").value.trim(),notes:$("f-notes").value.trim(),group:$("f-group").value==="__n"?"":$("f-group").value,created:o.created||Date.now(),by:o.by||ME};
  if(!g.date){$("f-date").focus();return}
  const i=gigs.findIndex(x=>x.id===g.id);if(i>=0)gigs[i]=g;else gigs.push(g);if(DB&&seen)seen.push(g.id);save();$("ov").hidden=true;render()};
 $("fd").onclick=()=>{if($("fd").textContent!=="Ziur?"){$("fd").textContent="Ziur?";return}gigs=gigs.filter(x=>x.id!==editId);save();$("ov").hidden=true;render()};
@@ -270,13 +312,12 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{filter=b.dat
 function openG(){$("gov").hidden=false;$("ga").hidden=!CAN;drawG()}
 function drawG(){const Q=$("gl");
  let h=groups.length?groups.map((g,i)=>`<div class="g3"><input type="color" value="${esc(g.color)}" data-c="${i}"><input value="${esc(g.name)}" data-n="${i}" placeholder="Taldearen izena"><button class="btn sm" data-x="${i}">✕</button></div>
- <div class="gph" data-pi="${i}">${g.photo||g.photoData?`<span class="gth" style="background-image:url(&quot;${esc(g.photo?"/_blob/"+g.photo:g.photoData)}&quot;)"></span>`:""}<label class="btn sm" style="cursor:pointer">🖼 ${g.photo||g.photoData?"Argazkia aldatu":"Atzeko argazkia"}<input type="file" accept="image/*" hidden data-pf="${i}"></label>${g.photo||g.photoData?`<button class="btn sm" data-px="${i}">Kendu</button>`:""}</div>`).join(""):`<div class="empty">Oraindik ez dago talderik. Gehitu lehena.</div>`;
+ <div class="gph" data-pi="${i}">${g.photo||g.photoData?`<span class="gth" style="background-image:url(&quot;${esc(g.photoData)}&quot;)"></span>`:""}<label class="btn sm" style="cursor:pointer">🖼 ${g.photo||g.photoData?"Argazkia aldatu":"Atzeko argazkia"}<input type="file" accept="image/*" hidden data-pf="${i}"></label>${g.photo||g.photoData?`<button class="btn sm" data-px="${i}">Kendu</button>`:""}</div>`).join(""):`<div class="empty">Oraindik ez dago talderik. Gehitu lehena.</div>`;
  Q.innerHTML=h;
  Q.querySelectorAll("[data-c]").forEach(el=>el.oninput=()=>{groups[+el.dataset.c].color=el.value;saveG();render()});
  Q.querySelectorAll("[data-n]").forEach(el=>el.oninput=()=>{groups[+el.dataset.n].name=el.value;saveG();render()});
  Q.querySelectorAll("[data-pf]").forEach(el=>el.onchange=async()=>{const f=el.files[0];el.value="";if(!f)return;const g=groups[+el.dataset.pf];
-  try{const blob=await shrink(f);if(DB&&AS){const r=await AS.upload(blob,{type:"image/jpeg"});const old=g.photo;g.photo=r.id;delete g.photoData;if(old)try{await AS.delete(old)}catch(e){}}
-   else{g.photoData=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(blob)})}saveG();drawG();render();toast(g.name+": argazkia gordeta")}
+  try{g.photoData=await shrink(f);saveG();drawG();render();toast(g.name+": argazkia gordeta")}
   catch(e){toast("Ezin izan da argazkia gorde"+(e&&e.code?" ("+e.code+")":""))}});
  Q.querySelectorAll("[data-px]").forEach(el=>el.onclick=async()=>{const g=groups[+el.dataset.px],old=g.photo;delete g.photo;delete g.photoData;saveG();drawG();render();if(old&&AS)try{await AS.delete(old)}catch(e){}});
  Q.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{if(el.dataset.a!=="1"){el.dataset.a="1";el.textContent="Ziur?";return}const g=groups[+el.dataset.x];gigs.forEach(x=>{if(x.group===g.id)x.group=""});groups.splice(+el.dataset.x,1);if(gf===g.id)gf="all";save();saveG();drawG();render()});
@@ -290,13 +331,24 @@ $("yrS").onchange=e=>{yrF=e.target.value;render()};
 $("bkb").onclick=()=>{$("bkp").hidden=!$("bkp").hidden;$("bkt").value=JSON.stringify({gigs,groups})};
 $("bkc").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({gigs,groups}));$("bkm").textContent="Kopiatuta."}catch(e){$("bkt").select();$("bkm").textContent="Hautatu testua eta kopiatu eskuz."}};
 $("bki").onclick=()=>{try{const o=JSON.parse($("bkt").value),a=Array.isArray(o)?o:o.gigs;if(!Array.isArray(a))throw 0;gigs=a.filter(g=>g&&g.date);if(Array.isArray(o.groups))groups=o.groups;save();saveG();render();$("bkm").textContent=`${gigs.length} kontzertu inportatuta.`}catch(e){$("bkm").textContent="Testua ez da kopia baliozkoa."}};
-render();
-(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use("db");if(!db)return;DB=db;
- try{AS=await claude.use("assets")}catch(e){AS=null}
- const u=await claude.use("user");U=u;if(u){try{CAN=await u.canEdit()}catch(e){CAN=false}try{ME=String(await u.id()||"")}catch(e){}}
- gigs=[];groups=[];render();subs()}catch(e){DB=null}})();
+$("bkf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("bkt").value=await f.text();$("bki").click()};
+// ---- saioa eta datu-basea (Firebase, ERAIren proiektu bera) ----
+function gate(msg,mode){$("gate").hidden=false;$("gmsg").textContent=msg;$("gin").hidden=mode!=="in";$("gout").hidden=mode!=="out"}
+(()=>{const CFG=window.KONTZERTUAK_CONFIG||{},ADMIN=CFG.adminHash||"",sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");let auth,fs,on=false;
+ try{firebase.initializeApp(CFG.firebase);auth=firebase.auth();fs=firebase.firestore();fs.settings({ignoreUndefinedProperties:true,merge:true});fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}
+ catch(e){gate("Ezin izan da Firebase kargatu. Begiratu konexioa eta saiatu berriro.");return}
+ const root="nireKontzertuak/datuak/",opt={includeMetadataChanges:true};
+ const out=()=>auth.signOut().then(()=>location.reload());$("lo").onclick=out;$("gout").onclick=out;
+ $("gin").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){const c=e&&e.code;if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")auth.signInWithRedirect(p);else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")gate("Ezin izan da saioa hasi ("+(c||e)+").","in")}};
+ auth.getRedirectResult().catch(()=>{});
+ auth.onAuthStateChanged(async u=>{
+  if(!u||u.isAnonymous){gate("Sartu zure Google kontuarekin zure kontzertuak ikusteko.","in");return}
+  if(!ADMIN||await sha(String(u.email||"").trim().toLowerCase())!==ADMIN){gate(u.email+" kontuak ez du sarbiderik.","out");return}
+  if(on)return;on=true;ME=u.uid;CAN=true;
+  DB={doc:p=>{const d=fs.doc(root+p);return{set:(o,m)=>m?d.set(o,m):d.set(o),delete:()=>d.delete()}},
+   collection:c=>({onSnapshot:(a,b)=>fs.collection(root+c).onSnapshot(opt,a,b)}),bolos:(a,b)=>fs.collection("bolos").onSnapshot(opt,a,b)};
+  gigs=[];groups=[];$("gate").hidden=true;render();subs()})})();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
-
-</body></html>
