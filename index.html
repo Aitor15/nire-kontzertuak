@@ -76,6 +76,18 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .b{border-top:2px dashed rgba(32,19,0,.45);margin:0 18px;padding:14px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;font-size:16px;font-weight:600;line-height:1.35}
 .b>b{font-size:58px;font-weight:800;letter-spacing:-.06em;line-height:1}
 .b>:last-child{text-align:right;font-weight:800}
+.day{--m:radial-gradient(circle 10px at 0 calc(100% - 88px),transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% calc(100% - 88px),transparent 97%,#000) right/51% 100% no-repeat;cursor:default}
+.day:active{transform:none}
+.day .im{height:auto;min-height:116px;padding:14px 18px 13px;cursor:pointer}
+.day .im+.im{border-top:2px solid var(--bg)}
+.day .im.ph::before{background:linear-gradient(rgba(5,8,15,.12),rgba(5,8,15,.74) 75%)}
+.day .im:active::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.day .im:focus-visible{outline-offset:-4px}
+.day h2{font-size:44px;letter-spacing:-.05em}
+.day .im p{display:flex;justify-content:space-between;gap:12px;width:100%;margin:5px 0 0;font-size:16px;font-weight:600;color:inherit}
+.day .im p>:last-child:not(:first-child){flex:none;font-weight:800}
+.day .im .gn{color:inherit;font-weight:800}
+.day .b{height:88px;align-items:center;padding:0}
 .big .t-w,.big .t-b,.big .t-ok{color:inherit;font-weight:800}
 .t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
 .empty{text-align:center;color:var(--mut);padding:44px 10px;font-size:16px;line-height:1.5}
@@ -264,10 +276,10 @@ function render(){
  const base=gigs.filter(g=>inY(g)&&(gf==="all"||(gf==="mine"?mine.includes(g.group):g.group===gf))),act=base.filter(g=>g.status!=="canc"),up=act.filter(g=>g.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
  const yr=act.reduce((s,g)=>s+(+g.fee||0),0);
  const pen=act.filter(g=>!g.paid&&g.date<=today).reduce((s,g)=>s+(+g.fee||0),0);
- const nxt=filter==="up"?up[0]:null;
+ const nxt=filter==="up"&&up[0]?up.filter(g=>g.date===up[0].date).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99")):null;
  $("stats").hidden=filter==="money";
  $("stats").innerHTML=`<div class="st"><b>${up.length}</b><span>Hurrengoak</span></div>`+(CAN?`<div class="st"><b>${eur(yr)}</b><span>${yrF==="all"?"Katxea guztira":yrF+"ko katxea"}</span></div><div class="st"><b${pen?' class="t-w"':""}>${eur(pen)}</b><span>Kobratzeko</span></div>`:"");
- photos();$("next").innerHTML=nxt?nextView(nxt):"";fitNext();
+ photos();$("next").innerHTML=nxt?(nxt.length>1?dayView(nxt):nextView(nxt[0])):"";fitNext();
  const nw=gigs.filter(isNew);let nb="";
  if(nw.length)nb+=`<div class="nb"><span>${nw.length===1?"Kontzertu berri 1":nw.length+" kontzertu berri"} zure taldeetan</span><button class="btn sm" id="nbs">Ikusita</button></div>`;
  if(DB&&!CAN&&!ME)nb+=`<div class="nb"><span>Ezin zaitut identifikatu: hasi saioa Claude-n zure kontzertuak ikusteko.</span></div>`;
@@ -284,7 +296,7 @@ function render(){
  if(filter==="money"){$("list").innerHTML=moneyView();$("list").querySelectorAll("[data-yy]").forEach(r=>{r.onclick=()=>{yrF=r.dataset.yy;render()};r.onkeydown=v=>{if(v.key==="Enter")r.onclick()}});return}
  let l=[...base].sort((a,b)=>a.date.localeCompare(b.date));
  if(filter==="up")l=l.filter(g=>g.date>=today);else if(filter==="past")l=l.filter(g=>g.date<today).reverse();
- const rest=nxt?l.filter(g=>g!==nxt):l;let mon="";
+ const rest=nxt?l.filter(g=>!nxt.includes(g)):l;let mon="";
  $("list").innerHTML=rest.length?rest.map(g=>{const d=dd(g.date),s=ST[g.status]||ST.conf,past=g.date<today,k=g.date.slice(0,7);
   let h="";if(k!==mon){mon=k;h=`<h2 class="mh">${HIL[d.getMonth()]}${yrF==="all"?" "+k.slice(0,4):""}</h2>`}
   const info=[g.city?g.venue:"",g.time].filter(Boolean).map(esc).join(", "),notes=[isNew(g)?'<span class="t-w">Berria</span>':"",g.eraiGone?'<span class="t-b">Ez dago ERAIn</span>':"",g.setlist?esc(g.setlist):""].filter(Boolean).join(", ");
@@ -293,13 +305,17 @@ function render(){
  document.querySelectorAll("[data-id]").forEach(e=>{e.onclick=()=>openF(e.dataset.id);e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();openF(e.dataset.id)}}});
 }
 // ---- hurrengo kontzertua ----
-function nextView(g){const d=dd(g.date),s=ST[g.status]||ST.conf;
- const extra=[g.status==="pend"?`<span class="${s[1]}">${s[0]}</span>`:"",isNew(g)?'<span class="t-w">Berria</span>':"",g.eraiGone?'<span class="t-b">Ez dago ERAIn</span>':"",g.setlist?esc(g.setlist):""].filter(Boolean).join(", ");
- const lines=[HIL[d.getMonth()]+(g.time?", "+esc(g.time):""),g.city?esc(g.venue):"",gtag(g),extra].filter(Boolean);
+const nxNotes=g=>{const s=ST[g.status]||ST.conf;return[g.status==="pend"?`<span class="${s[1]}">${s[0]}</span>`:"",isNew(g)?'<span class="t-w">Berria</span>':"",g.eraiGone?'<span class="t-b">Ez dago ERAIn</span>':"",g.setlist?esc(g.setlist):""].filter(Boolean).join(", ")};
+function nextView(g){const d=dd(g.date);
+ const lines=[HIL[d.getMonth()]+(g.time?", "+esc(g.time):""),g.city?esc(g.venue):"",gtag(g),nxNotes(g)].filter(Boolean);
  return `<div class="tk big" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><div class="${imc(g)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2></div><div class="b"><b>${d.getDate()}</b><div>${lines.join("<br>")}</div><div>${when(g.date)}${CAN&&g.fee?"<br>"+eur(g.fee):""}</div></div></div>`}
+// Egun berean kontzertu bat baino gehiago: sarrera bakarra, kontzertu bakoitza bere argazkiarekin.
+function dayView(a){const d=dd(a[0].date),tot=a.reduce((s,g)=>s+(+g.fee||0),0);
+ return `<div class="tk big day">${a.map(g=>`<div class="${imc(g)}" style="${tint(g)}" role="button" tabindex="0" data-id="${esc(g.id)}"><h2>${esc(g.city||g.venue||"Izenik gabe")}</h2><p><span>${[gtag(g),[g.city?esc(g.venue):"",esc(g.time)].filter(Boolean).join(", "),nxNotes(g)].filter(Boolean).join("&ensp;")}</span>${CAN&&g.fee?`<span>${eur(g.fee)}</span>`:""}</p></div>`).join("")}<div class="b"><b>${d.getDate()}</b><div>${HIL[d.getMonth()]}<br>${a.length} kontzertu</div><div>${when(a[0].date)}${CAN&&tot?"<br>"+eur(tot):""}</div></div></div>`}
 // Herriaren izena sarreraren zabalerara egokitu; oso luzea bada, hainbat lerrotan.
-function fitNext(){const h=document.querySelector(".big h2");if(!h)return;h.style.whiteSpace="nowrap";h.style.fontSize="";
- const k=h.clientWidth/h.scrollWidth;if(k<1){const px=Math.floor(62*k);if(px>=40)h.style.fontSize=px+"px";else{h.style.whiteSpace="";h.style.fontSize="40px"}}}
+function fitNext(){document.querySelectorAll(".big h2").forEach(h=>{const day=!!h.closest(".day"),max=day?44:62,min=day?30:40;h.style.whiteSpace="nowrap";h.style.fontSize="";
+ const k=h.clientWidth/h.scrollWidth;if(k<1){const px=Math.floor(max*k);if(px>=min)h.style.fontSize=px+"px";else{h.style.whiteSpace="";h.style.fontSize=min+"px"}}})}
+
 // ---- irabaziak ----
 function moneyView(){const sum=a=>a.reduce((s,g)=>s+(+g.fee||0),0);
  const Y=gigs.filter(g=>g.status!=="canc"&&(yrF==="all"||(g.date||"").slice(0,4)===yrF));
