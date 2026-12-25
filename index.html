@@ -81,7 +81,7 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .day .im{height:auto;min-height:116px;padding:14px 18px 13px;cursor:pointer}
 .day .im+.im{border-top:2px solid var(--bg)}
 .day .im.ph::before{background:linear-gradient(rgba(5,8,15,.12),rgba(5,8,15,.74) 75%)}
-.day .im:active::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.day .im:active{filter:brightness(.85)}
 .day .im:focus-visible{outline-offset:-4px}
 .day h2{font-size:44px;letter-spacing:-.05em}
 .day .im p{display:flex;justify-content:space-between;gap:12px;width:100%;margin:5px 0 0;font-size:16px;font-weight:600;color:inherit}
@@ -92,6 +92,14 @@ main{max-width:640px;margin:0 auto;padding:0 20px calc(var(--nav) + 24px);positi
 .t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
 .empty{text-align:center;color:var(--mut);padding:44px 10px;font-size:16px;line-height:1.5}
 @media (max-width:350px){.ttl{font-size:23px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
+/* taldearen kolorearen ñabardura: papera, izena eta argazkiaren ertza */
+.tk:not(.big){background:color-mix(in srgb,var(--c) 17%,var(--pp))}
+.tk.past{background:color-mix(in srgb,var(--c) 15%,#d8cdbb)}
+.tk.cancel{background:#b9aea0}
+.past .t-w{color:#7a3a00}.past .t-ok{color:#07502f}
+.tk:not(.big):not(.cancel) .gn{color:color-mix(in srgb,var(--c) 34%,var(--ink))}
+.im.ph::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.day .im.ph .gn{color:color-mix(in srgb,var(--c) 60%,#fff)}
 /* beherantz tiratu eguneratzeko */
 html{overscroll-behavior-y:none}
 #ptr{position:fixed;left:50%;top:calc(var(--sat) - 48px);width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--ac);color:var(--ao);display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.45)}
