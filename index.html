@@ -26,7 +26,7 @@ button,[role=button],label{-webkit-tap-highlight-color:transparent;touch-action:
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em}
 a{color:var(--ac)}
 html{scroll-padding-top:var(--hd)}
-main{max-width:640px;margin:0 auto;padding:calc(var(--hd) + 4px) 20px calc(var(--nav) + 24px);position:relative}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:640px;margin:0 auto;padding:calc(var(--hd) + 4px) 20px calc(var(--nav) + 8px);position:relative}
 /* goiburua */
 .top{position:fixed;z-index:7;top:0;left:0;right:0;height:var(--hd);max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:var(--sat) 20px 0;background:var(--bg)}
 .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
@@ -105,7 +105,7 @@ main{max-width:640px;margin:0 auto;padding:calc(var(--hd) + 4px) 20px calc(var(-
 .big .t-w,.big .t-b,.big .t-ok{color:inherit;font-weight:800}
 .t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
 .empty{text-align:center;color:var(--mut);padding:44px 10px;font-size:16px;line-height:1.5}
-@media (max-width:350px){.ttl{font-size:21px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
+@media (max-width:350px){.e{max-width:62px}.ttl{font-size:21px}.b{gap:10px;font-size:15px}.b>b{font-size:42px}}
 /* taldearen kolorearen ñabardura: papera, izena eta argazkiaren ertza */
 .tk:not(.big){background:color-mix(in srgb,var(--c) 17%,var(--pp))}
 .tk.past{background:color-mix(in srgb,var(--c) 15%,#d8cdbb)}
@@ -169,9 +169,9 @@ input:disabled,select:disabled{opacity:.7}
 .nb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
 .nofin .fin{display:none!important}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + 12px);max-width:600px;margin:0 auto;background:var(--fg);color:var(--bg);padding:13px 16px;border-radius:12px;font-size:15px;font-weight:500;z-index:20;text-align:center}
-.bk{position:relative;margin-top:32px;font-size:14px;color:var(--mut)}
-.bk>.btn{color:var(--fg)}
-#mode{margin-bottom:10px}
+.bk{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 16px;margin-top:auto;padding-top:28px;font-size:12px;color:var(--mut)}
+.bk>button{min-height:36px;padding:0;border:0;background:none;font-size:12px;font-weight:500;color:var(--mut);text-decoration:underline;text-decoration-color:var(--bd2);text-underline-offset:3px}
+#bkp{width:100%;font-size:14px}
 .bk textarea{width:100%;height:96px;border-radius:10px;border:1px solid var(--bd2);background:var(--sf);padding:10px;font-size:16px;color:var(--fg)}
 .nv{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--bd)}
 .nv>div{max-width:640px;margin:0 auto;height:var(--nav);padding:7px 16px max(8px,var(--sab));display:flex;align-items:center;gap:4px}
@@ -192,7 +192,7 @@ input:disabled,select:disabled{opacity:.7}
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"><button data-f="up">Hurrengoak</button><button data-f="past">Pasatuak</button><button data-f="all">Guztiak</button><button id="gsel" aria-haspopup="true" aria-expanded="false" aria-controls="chips" hidden></button><div class="chips" id="chips" hidden></div></div>
 <div id="list"></div>
-<div class="bk"><div id="mode"></div><button class="btn sm" id="bkb">Segurtasun kopia</button> <button class="btn sm" id="lo">Irten</button><div id="bkp" hidden><p>Kopiatu testu hau zure datuak gordetzeko. Berreskuratzeko, itsatsi hemen eta sakatu Inportatu.</p><textarea id="bkt"></textarea><div class="acts" style="margin-top:6px"><button class="btn sm" id="bkc">Kopiatu</button><button class="btn sm" id="bki">Inportatu</button><label class="btn sm" style="cursor:pointer;flex:1;text-align:center">Fitxategitik<input type="file" id="bkf" accept="application/json,.json" hidden></label></div><div id="bkm" style="margin-top:6px"></div></div></div>
+<div class="bk"><div id="mode"></div><button id="bkb">Segurtasun kopia</button><button id="lo">Irten</button><div id="bkp" hidden><p>Kopiatu testu hau zure datuak gordetzeko. Berreskuratzeko, itsatsi hemen eta sakatu Inportatu.</p><textarea id="bkt"></textarea><div class="acts" style="margin-top:6px"><button class="btn sm" id="bkc">Kopiatu</button><button class="btn sm" id="bki">Inportatu</button><label class="btn sm" style="cursor:pointer;flex:1;text-align:center">Fitxategitik<input type="file" id="bkf" accept="application/json,.json" hidden></label></div><div id="bkm" style="margin-top:6px"></div></div></div>
 </main>
 <nav class="nv" aria-label="Nabigazioa"><div><button id="nG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Kontzertuak</button><button id="tMoney"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.500A7 7 0 1 0 18 17.500M4 10.500h9M4 13.500h9"/></svg>Irabaziak</button><button id="gb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Taldeak</button><button id="new" aria-label="Kontzertu berria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></nav>
 <div class="ov" id="ov" hidden><div class="sheet">
