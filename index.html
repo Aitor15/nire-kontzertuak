@@ -234,15 +234,11 @@ const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(
 const dd=d=>new Date(d+"T00:00");
 const days=d=>Math.round((dd(d)-dd(today))/864e5);
 const ST={conf:["Baieztatua","t-ok"],pend:["Zain","t-w"],canc:["Bertan behera","t-b"]};
-// Taldeen koloreak aplikazioak banatzen ditu: talde bakoitzak bat, idaren arabera, errepikatu gabe (10 talde arte).
+// Talde bakoitzak bere kolorea gordeta du. Talde berriei ausaz ematen zaie bat, besteen antzekoa ez dena.
 const PAL=["#5aa9ff","#3ddc97","#ff6b6b","#c07bff","#ff9f5a","#2fd3e0","#ff7ac3","#b5dd4b","#8c93ff","#f2d04e"];
-let gcM={},gcK="";
-function gcol(g){const k=groups.map(x=>x.id+(x.kol||"")).join();
- if(k!==gcK){gcK=k;gcM={};const used=new Set(groups.map(x=>x.kol));let libre=PAL.filter(c=>!used.has(c));groups.forEach(x=>{if(PAL.includes(x.kol))gcM[x.id]=x.kol});
-  groups.filter(x=>!gcM[x.id]).map(x=>x.id).sort().forEach(id=>{if(!libre.length)libre=[...PAL];let h=2166136261;for(const c of String(id))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;gcM[id]=libre.splice((h>>>0)%libre.length,1)[0]})}
- return gcM[g.id]||"#8593a8"}
-// Taldeak gehitu edo kendu aurretik koloreak finkatu, besteenak alda ez daitezen.
-const fixCol=()=>{const c=groups.map(gcol);groups.forEach((g,i)=>{g.kol=c[i]})};
+const okCol=c=>/^#[0-9a-f]{6}$/i.test(c),gcol=g=>okCol(g.color)?g.color:"#8593a8";
+function newCol(){const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),us=groups.map(g=>rgb(gcol(g))),d=c=>Math.min(999,...us.map(u=>Math.hypot(...rgb(c).map((v,i)=>v-u[i]))));
+ const far=PAL.filter(c=>d(c)>70),l=far.length?far:PAL.filter(c=>d(c)>0);return(l.length?l:PAL)[Math.floor(Math.random()*(l.length||PAL.length))]}
 function when(d){const n=days(d);return n===0?"Gaur":n===1?"Bihar":n>1?`${n} egun barru`:n===-1?"Atzo":`Duela ${-n} egun`}
 const inMine=g=>!CAN||!groups.length||!mine.length||mine.includes(g.group);
 const rel=g=>g.by!==ME&&inMine(g)&&g.date>=today&&g.status!=="canc";
@@ -425,9 +421,9 @@ function drawG(){const Q=$("gl");
   try{g.photoData=await shrink(f);saveG();drawG();render();toast(g.name+": argazkia gordeta")}
   catch(e){toast("Ezin izan da argazkia gorde"+(e&&e.code?" ("+e.code+")":""))}});
  Q.querySelectorAll("[data-px]").forEach(el=>el.onclick=async()=>{const g=groups[+el.dataset.px],old=g.photo;delete g.photo;delete g.photoData;saveG();drawG();render();if(old&&AS)try{await AS.delete(old)}catch(e){}});
- Q.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{if(el.dataset.a!=="1"){el.dataset.a="1";el.textContent="Ziur?";return}const g=groups[+el.dataset.x];gigs.forEach(x=>{if(x.group===g.id)x.group=""});fixCol();groups.splice(+el.dataset.x,1);if(gf===g.id)gf="all";save();saveG();drawG();render()});
+ Q.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{if(el.dataset.a!=="1"){el.dataset.a="1";el.textContent="Ziur?";return}const g=groups[+el.dataset.x];gigs.forEach(x=>{if(x.group===g.id)x.group=""});groups.splice(+el.dataset.x,1);if(gf===g.id)gf="all";save();saveG();drawG();render()});
 }
-$("ga").onclick=()=>{fixCol();groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.length+1),color:PAL[groups.length%PAL.length],ids:[]});fixCol();saveG();drawG();render()};
+$("ga").onclick=()=>{groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.length+1),color:newCol(),ids:[]});saveG();drawG();render()};
 $("gc").onclick=()=>{const v=$("f-group").value;$("gov").hidden=true;fillG(v&&v!=="__n"?v:"")};
 $("gb").onclick=openG;
 // ---- taldea aukeratzeko menua: behean lekurik ez badago, gora irekitzen da ----
