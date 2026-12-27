@@ -160,10 +160,10 @@ label.f textarea{min-height:92px;resize:vertical}
 .sheet>.acts{position:sticky;bottom:0;background:var(--sh);margin:4px -20px 0;padding:12px 20px calc(12px + var(--sab));border-top:1px solid var(--bd)}
 .er{font-size:14px;line-height:1.4;color:var(--fg);background:var(--sf);border-radius:10px;padding:11px 13px;margin:0 0 16px}
 input:disabled,select:disabled{opacity:.7}
-.g3{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+.g3{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:center}
 .g3 input{height:46px;border-radius:10px;border:1px solid var(--bd2);background:var(--bg);min-width:0;padding:10px 12px;font-size:16px}
-.g3 input[type=color]{width:46px;padding:4px}
-.gph{display:flex;align-items:center;gap:8px;margin:0 0 20px}
+.g3 .dot{width:16px;height:16px;margin:0 4px 0 2px}
+.gph{display:flex;align-items:center;gap:8px;margin:0 0 20px 30px}
 .gth{width:56px;height:38px;border-radius:8px;background:center/cover no-repeat;flex:none}
 /* oharrak, oina */
 .nb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
@@ -234,7 +234,15 @@ const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(
 const dd=d=>new Date(d+"T00:00");
 const days=d=>Math.round((dd(d)-dd(today))/864e5);
 const ST={conf:["Baieztatua","t-ok"],pend:["Zain","t-w"],canc:["Bertan behera","t-b"]};
-const PAL=["#ffb627","#3ddc97","#5aa9ff","#ff6b6b","#c05cff","#ff9f5a"];
+// Taldeen koloreak aplikazioak banatzen ditu: talde bakoitzak bat, idaren arabera, errepikatu gabe (10 talde arte).
+const PAL=["#5aa9ff","#3ddc97","#ff6b6b","#c07bff","#ff9f5a","#2fd3e0","#ff7ac3","#b5dd4b","#8c93ff","#f2d04e"];
+let gcM={},gcK="";
+function gcol(g){const k=groups.map(x=>x.id+(x.kol||"")).join();
+ if(k!==gcK){gcK=k;gcM={};const used=new Set(groups.map(x=>x.kol));let libre=PAL.filter(c=>!used.has(c));groups.forEach(x=>{if(PAL.includes(x.kol))gcM[x.id]=x.kol});
+  groups.filter(x=>!gcM[x.id]).map(x=>x.id).sort().forEach(id=>{if(!libre.length)libre=[...PAL];let h=2166136261;for(const c of String(id))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;gcM[id]=libre.splice((h>>>0)%libre.length,1)[0]})}
+ return gcM[g.id]||"#8593a8"}
+// Taldeak gehitu edo kendu aurretik koloreak finkatu, besteenak alda ez daitezen.
+const fixCol=()=>{const c=groups.map(gcol);groups.forEach((g,i)=>{g.kol=c[i]})};
 function when(d){const n=days(d);return n===0?"Gaur":n===1?"Bihar":n>1?`${n} egun barru`:n===-1?"Atzo":`Duela ${-n} egun`}
 const inMine=g=>!CAN||!groups.length||!mine.length||mine.includes(g.group);
 const rel=g=>g.by!==ME&&inMine(g)&&g.date>=today&&g.status!=="canc";
@@ -243,7 +251,7 @@ const ms=id=>{if(seen&&!seen.includes(id)){seen.push(id);LSset("vistos_v1",seen)
 const grp=g=>groups.find(y=>y.id===g.group);
 const gtag=g=>{const x=grp(g);return x?`<span class="gn">${esc(x.name)}</span>`:""};
 // Taldearen kolorea eta haren gainean irakurtzen den testu-kolorea.
-const tint=g=>{const x=grp(g),c=x&&/^#[0-9a-f]{6}$/i.test(x.color)?x.color:"#8593a8",[r,v,b]=[1,3,5].map(i=>{const n=parseInt(c.slice(i,i+2),16)/255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});
+const tint=g=>{const x=grp(g),c=x?gcol(x):"#8593a8",[r,v,b]=[1,3,5].map(i=>{const n=parseInt(c.slice(i,i+2),16)/255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4});
  return `--c:${c};--k:${.2126*r+.7152*v+.0722*b>.2?"#1d140c":"#fff"}`};
 // ---- zenbatekoak erakutsi edo ezkutatu (begia) ----
 const LK=`<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20 20 4"/></svg>`;
@@ -334,8 +342,8 @@ function render(){
  
  const e3=$("nbm");if(e3)e3.onclick=()=>{gigs=L.g.map(g=>({...g,created:g.created||Date.now(),by:g.by||ME}));groups=L.r.map(g=>({...g,ids:g.ids||[]}));sync("gigs");render()};
  const ch=$("chips"),cur=groups.find(g=>g.id===gf),cb=(id,t,c,k)=>`<button class="chip${gf===id?" on":""}" aria-pressed="${gf===id}" data-g="${esc(id)}"><i${k?` class="${k}"`:""} style="--c:${esc(c)}"></i><span>${esc(t)}</span></button>`;
- ch.innerHTML=cb("all","Talde guztiak","var(--pp)")+(mine.length?cb("mine","Nire taldeak","var(--ac)"):"")+groups.map((g,i)=>cb(g.id,g.name,g.color,gsrc(g)?"ph-"+i:"")).join("");
- $("gsel").innerHTML=(cur?`<i class="dot" style="--c:${esc(cur.color)}"></i>`:"")+`<span>${cur?esc(cur.name):gf==="mine"?"Nireak":"Taldea"}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg>`;
+ ch.innerHTML=cb("all","Talde guztiak","var(--pp)")+(mine.length?cb("mine","Nire taldeak","var(--ac)"):"")+groups.map((g,i)=>cb(g.id,g.name,gcol(g),gsrc(g)?"ph-"+i:"")).join("");
+ $("gsel").innerHTML=(cur?`<i class="dot" style="--c:${gcol(cur)}"></i>`:"")+`<span>${cur?esc(cur.name):gf==="mine"?"Nireak":"Taldea"}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg>`;
  ch.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gf=b.dataset.g;gmenu(false);render()});$("gsel").hidden=!groups.length;
  document.querySelectorAll("#tabs [data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));$("tabs").hidden=filter==="money";$("tMoney").hidden=!CAN;$("nG").classList.toggle("on",filter!=="money");$("tMoney").classList.toggle("on",filter==="money");
  if(filter==="money"&&!OPEN){$("list").innerHTML=`<div class="lkv">${LK}<h2>Irabaziak ezkutatuta</h2><p>Sakatu begia zenbatekoak ikusteko.</p><button class="btn pri" id="lkb">Erakutsi</button></div>`;$("lkb").onclick=()=>eye(true);return}
@@ -366,7 +374,7 @@ function fitNext(){document.querySelectorAll(".big h2").forEach(h=>{const day=!!
 function moneyView(){const sum=a=>a.reduce((s,g)=>s+(+g.fee||0),0);
  const Y=gigs.filter(g=>g.status!=="canc"&&(yrF==="all"||(g.date||"").slice(0,4)===yrF));
  const done=Y.filter(g=>g.date<today),fut=Y.filter(g=>g.date>=today),paid=done.filter(g=>g.paid),owe=done.filter(g=>!g.paid);
- const rows=[...groups.map(g=>({id:g.id,name:g.name,color:g.color})),{id:"",name:"Talderik gabe",color:"#8593a8"}].map(r=>{const a=Y.filter(g=>(g.group||"")===r.id);return{...r,n:a.length,tot:sum(a),fut:sum(a.filter(g=>g.date>=today)),owe:sum(a.filter(g=>g.date<today&&!g.paid))}}).filter(r=>r.n).sort((a,b)=>b.tot-a.tot);
+ const rows=[...groups.map(g=>({id:g.id,name:g.name,color:gcol(g)})),{id:"",name:"Talderik gabe",color:"#8593a8"}].map(r=>{const a=Y.filter(g=>(g.group||"")===r.id);return{...r,n:a.length,tot:sum(a),fut:sum(a.filter(g=>g.date>=today)),owe:sum(a.filter(g=>g.date<today&&!g.paid))}}).filter(r=>r.n).sort((a,b)=>b.tot-a.tot);
  const years=yrF==="all"?[...new Set(gigs.filter(g=>g.status!=="canc").map(g=>(g.date||"").slice(0,4)).filter(Boolean))].sort().reverse().map(y=>{const a=gigs.filter(g=>g.status!=="canc"&&g.date.slice(0,4)===y);return{y,n:a.length,tot:sum(a)}}):[];
  const T3=[["Kobratuta",sum(paid),"var(--ok)"],["Kobratzeko",sum(owe),"var(--warn)"],["Hurrengoak",sum(fut),"#8d7c6d"]],top=Math.max(1,...rows.map(r=>r.tot));
  return `<div class="mt"><b>${eur(sum(Y))}</b><span>${yrF==="all"?"Urte guztiak":yrF+"ko irabaziak"}, ${Y.length} kontzertu</span></div>
@@ -409,18 +417,17 @@ document.querySelectorAll("#tabs [data-f]").forEach(b=>b.onclick=()=>{filter=b.d
 // ---- groups ----
 function openG(){$("gov").hidden=false;$("ga").hidden=!CAN;drawG()}
 function drawG(){const Q=$("gl");
- let h=groups.length?groups.map((g,i)=>`<div class="g3"><input type="color" value="${esc(g.color)}" data-c="${i}"><input value="${esc(g.name)}" data-n="${i}" placeholder="Taldearen izena"><button class="btn sm" data-x="${i}" aria-label="Taldea ezabatu">✕</button></div>
+ let h=groups.length?groups.map((g,i)=>`<div class="g3"><i class="dot" style="--c:${gcol(g)}"></i><input value="${esc(g.name)}" data-n="${i}" placeholder="Taldearen izena"><button class="btn sm" data-x="${i}" aria-label="Taldea ezabatu">✕</button></div>
  <div class="gph" data-pi="${i}">${g.photo||g.photoData?`<span class="gth" style="background-image:url(&quot;${esc(g.photoData)}&quot;)"></span>`:""}<label class="btn sm" style="cursor:pointer">${g.photo||g.photoData?"Argazkia aldatu":"Taldearen argazkia"}<input type="file" accept="image/*" hidden data-pf="${i}"></label>${g.photo||g.photoData?`<button class="btn sm" data-px="${i}">Kendu</button>`:""}</div>`).join(""):`<div class="empty">Oraindik ez dago talderik. Gehitu lehena.</div>`;
  Q.innerHTML=h;
- Q.querySelectorAll("[data-c]").forEach(el=>el.oninput=()=>{groups[+el.dataset.c].color=el.value;saveG();render()});
  Q.querySelectorAll("[data-n]").forEach(el=>el.oninput=()=>{groups[+el.dataset.n].name=el.value;saveG();render()});
  Q.querySelectorAll("[data-pf]").forEach(el=>el.onchange=async()=>{const f=el.files[0];el.value="";if(!f)return;const g=groups[+el.dataset.pf];
   try{g.photoData=await shrink(f);saveG();drawG();render();toast(g.name+": argazkia gordeta")}
   catch(e){toast("Ezin izan da argazkia gorde"+(e&&e.code?" ("+e.code+")":""))}});
  Q.querySelectorAll("[data-px]").forEach(el=>el.onclick=async()=>{const g=groups[+el.dataset.px],old=g.photo;delete g.photo;delete g.photoData;saveG();drawG();render();if(old&&AS)try{await AS.delete(old)}catch(e){}});
- Q.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{if(el.dataset.a!=="1"){el.dataset.a="1";el.textContent="Ziur?";return}const g=groups[+el.dataset.x];gigs.forEach(x=>{if(x.group===g.id)x.group=""});groups.splice(+el.dataset.x,1);if(gf===g.id)gf="all";save();saveG();drawG();render()});
+ Q.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{if(el.dataset.a!=="1"){el.dataset.a="1";el.textContent="Ziur?";return}const g=groups[+el.dataset.x];gigs.forEach(x=>{if(x.group===g.id)x.group=""});fixCol();groups.splice(+el.dataset.x,1);if(gf===g.id)gf="all";save();saveG();drawG();render()});
 }
-$("ga").onclick=()=>{groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.length+1),color:PAL[groups.length%PAL.length],ids:[]});saveG();drawG();render()};
+$("ga").onclick=()=>{fixCol();groups.push({id:"g"+Date.now(),name:"Taldea "+(groups.length+1),color:PAL[groups.length%PAL.length],ids:[]});fixCol();saveG();drawG();render()};
 $("gc").onclick=()=>{const v=$("f-group").value;$("gov").hidden=true;fillG(v&&v!=="__n"?v:"")};
 $("gb").onclick=openG;
 // ---- taldea aukeratzeko menua: behean lekurik ez badago, gora irekitzen da ----
